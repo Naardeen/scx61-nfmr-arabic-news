@@ -15,13 +15,60 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026. Team NFMR.
 TODO
 
 ## The problem
-TODO
+Arabic has many spelling variants for the same word. Examples: the letter alef is written as أ, إ, آ or ا; the endings ة and ه are often swapped; ى and ي are mixed; diacritics (tashkeel) and the stretching character tatweel (ـ) are optional. A classifier that treats each variant as a different word splits its evidence and learns less.
+
+**Task.** Classify Arabic news articles into 7 categories: Culture, Finance, Medical, Politics, Religion, Sports, Tech. Dataset: SANAD (Einea, Elnagar & Al-Debsi, 2019).
+
+**Approach.**
+1. A Spark MLlib pipeline: tokenizer, TF-IDF features, then a classifier.
+2. Arabic normalization before tokenizing: remove diacritics and tatweel, unify the alef forms to ا, ة to ه, ى to ي.
+3. Compare three classifiers: Logistic Regression, Naive Bayes and Linear SVC (OneVsRest in Spark, because Spark's LinearSVC is binary only), each with and without normalization.
+4. Report F1 per category before and after normalization, and the best model.
+5. Run it on a Spark cluster with 4 workers, measure speedup with 1, 2 and 4 workers, and compare it with a serial baseline.
+
+**Honest evaluation.** The data is split into train, validation and test sets with a deterministic split (md5 of the text), so the serial and the Spark versions use exactly the same split. We compare train and test F1 to show the models do not overfit.
+
+Related work: Larkey et al. on Arabic stemming and normalization for retrieval.
 
 ## Architecture
-TODO (docs/architecture.png)
+Five containers built from the same Week 1 course image (sshd, shared key, Debian) plus Java and PySpark:
+
+```
+            Docker network "clusternet"
+ node0  = Spark master (port 7077, UI 8080) + sshd, spark-submit (the driver) runs here
+ node1  = Spark worker, 1 core  + sshd
+ node2  = Spark worker, 1 core  + sshd
+ node3  = Spark worker, 1 core  + sshd
+ node4  = Spark worker, 1 core  + sshd
+ the repo folder is mounted at /app in every container
+```
+
+The number of workers used by a job is set from outside with `spark-submit --total-executor-cores N` (each worker has 1 core), so the code never hard-codes it. The Week 1 SSH setup still works: `bash run.sh ssh-test` runs `ssh node1 hostname` from node0.
+
+TODO: docs/architecture.png (diagram)
 
 ## Quick start
-TODO
+Requirements: Docker Desktop and Git Bash (or any bash). Run everything from the repo root.
+
+```bash
+bash run.sh up        # build the image and start 1 master + 4 workers (first build is slow: PySpark download)
+bash run.sh status    # 5 containers should be "healthy"
+bash run.sh workers   # prints: 4 workers ALIVE
+bash run.sh check     # 16 tasks spread over the workers; prints "Tasks per worker"
+bash run.sh ssh-test  # Week 1 check: ssh node0 -> node1
+bash run.sh down      # stop everything
+```
+
+Spark UI: http://localhost:8080
+
+![Spark UI with 4 workers](docs/screenshots/spark-ui-4-workers.png)
+![Tasks per worker](docs/screenshots/cluster-check-tasks-per-worker.png)
+
+Memory: Docker Desktop (WSL2) limits the total memory of all containers. If jobs are slow, raise it in `.wslconfig`, or lower the per-worker memory: `WORKER_MEM=1g EXEC_MEM=768m bash run.sh up`. `EXEC_MEM` must stay at or below `WORKER_MEM` (see "What broke").
+
+Other commands (available once the data, serial and Spark code are merged): `bash run.sh serial`, `bash run.sh distributed N`, `bash run.sh bench`, `bash run.sh test`.
+
+TODO: data download steps (Farah) and training steps (Mahmoud).
 
 ## Results
 TODO
@@ -30,13 +77,34 @@ TODO
 TODO
 
 ## What broke and how we fixed it
-TODO (docs/FAILURE_LOG.md)
+Full write-up: docs/FAILURE_LOG.md (TODO, Rahma). Evidence and our debugging notes: [break/debugging.md](break/debugging.md).
+
+**Break (adapted from the Week 2 MPI Break Kit to Spark).** `bash run.sh break` submits the same job with `--executor-memory 6g` while each worker only has 2 GB. The cluster looks perfect (5 containers healthy, 4 workers ALIVE) but the job never finishes and prints no error, only a repeated warning "Initial job has not accepted any resources". The Spark master shows the application stuck in `WAITING` with 0 cores granted and 6144 MB asked per executor.
+
+![Break evidence](docs/screenshots/break-hang-evidence.png)
+
+Fix: keep the executor memory at or below the memory of one worker (`EXEC_MEM <= WORKER_MEM`). Verification: `bash run.sh fix` must print `PASS` (output to be added here after the team runs it).
+
+The shared files are never broken: the bad value lives only inside `break/break_spark.sh`, which runs only when asked.
 
 ## Our extension
-TODO
+**Fault tolerance: what happens if a worker dies in the middle of a job?** `bash run.sh fault` runs the same 48-task job twice on 4 workers: once normally, once with `node3` killed (`docker compose kill`, a crash, not a clean stop) after the first 8 tasks finished. Each task returns a partial sum, so the driver can check that the final answer is still exactly right. The script also checks the job log for lost-executor events; without them the run is reported INCONCLUSIVE instead of PASS.
+
+| Scenario | Total time (s) | Result |
+|---|---|---|
+| Baseline, 4 workers | 112.50 | PASS |
+| `node3` killed mid-job | 201.31 | PASS (3 executor-loss events in the log) |
+
+Spark re-ran the lost tasks on the 3 surviving workers and returned the correct result. The worker came back after `docker compose start` and registered again.
+
+![Fault-tolerance summary](docs/screenshots/fault-tolerance-summary.png)
+
+Caution: these times were measured on a laptop where Docker has only about 2.7 GB of memory for all containers, so the absolute values are noisy (an earlier baseline took 90 s). Use them as proof of correctness, not as a performance measurement. Raw data: `benchmarks/fault_results.csv`, logs in `benchmarks/logs/`.
 
 ## Limitations and next steps
-TODO
+- The cluster runs on one machine (5 containers), so it shows the distributed design but not real network cost.
+- Docker memory on a laptop is limited; large-data runs and the official benchmarks (1/2/4 workers) may need a stronger machine. We will state which machine produced the numbers.
+- TODO: benchmark results, speedup chart and explanation (after the Spark pipeline is merged).
 
 ## Tech stack
 Python, Docker, PySpark 3.5.3, scikit-learn 1.5.2.
