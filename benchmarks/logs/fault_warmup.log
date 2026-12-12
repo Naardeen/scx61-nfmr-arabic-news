@@ -1,0 +1,115 @@
+26/12/12 10:58:24 INFO SparkContext: Running Spark version 3.5.3
+26/12/12 10:58:24 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/12 10:58:24 INFO SparkContext: Java version 17.0.21.1
+26/12/12 10:58:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 10:58:25 INFO ResourceUtils: ==============================================================
+26/12/12 10:58:25 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 10:58:25 INFO ResourceUtils: ==============================================================
+26/12/12 10:58:25 INFO SparkContext: Submitted application: fault-job
+26/12/12 10:58:25 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 10:58:26 INFO ResourceProfile: Limiting resource is cpu
+26/12/12 10:58:26 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 10:58:26 INFO SecurityManager: Changing view acls to: root
+26/12/12 10:58:26 INFO SecurityManager: Changing modify acls to: root
+26/12/12 10:58:26 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 10:58:26 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 10:58:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/12 10:58:27 INFO Utils: Successfully started service 'sparkDriver' on port 42837.
+26/12/12 10:58:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 10:58:28 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 10:58:28 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 10:58:28 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 10:58:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 10:58:28 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-42610849-8d76-46e8-a964-7b163a4ce5ac
+26/12/12 10:58:28 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/12 10:58:28 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 10:58:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 10:58:29 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 10:58:29 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://node0:7077...
+26/12/12 10:58:30 INFO TransportClientFactory: Successfully created connection to node0/172.20.0.2:7077 after 122 ms (0 ms spent in bootstraps)
+26/12/12 10:58:31 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212105831-0006
+26/12/12 10:58:31 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41827.
+26/12/12 10:58:31 INFO NettyBlockTransferService: Server created on node0 0.0.0.0:41827
+26/12/12 10:58:31 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 10:58:31 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, node0, 41827, None)
+26/12/12 10:58:31 INFO BlockManagerMasterEndpoint: Registering block manager node0:41827 with 434.4 MiB RAM, BlockManagerId(driver, node0, 41827, None)
+26/12/12 10:58:31 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, node0, 41827, None)
+26/12/12 10:58:31 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, node0, 41827, None)
+26/12/12 10:58:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212105831-0006/0 on worker-20261212092633-node1-32991 (node1:32991) with 1 core(s)
+26/12/12 10:58:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212105831-0006/0 on hostPort node1:32991 with 1 core(s), 1024.0 MiB RAM
+26/12/12 10:58:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212105831-0006/1 on worker-20261212092626-node2-44959 (node2:44959) with 1 core(s)
+26/12/12 10:58:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212105831-0006/1 on hostPort node2:44959 with 1 core(s), 1024.0 MiB RAM
+26/12/12 10:58:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212105831-0006/2 on worker-20261212092622-node4-45575 (node4:45575) with 1 core(s)
+26/12/12 10:58:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212105831-0006/2 on hostPort node4:45575 with 1 core(s), 1024.0 MiB RAM
+26/12/12 10:58:31 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212105831-0006/3 on worker-20261212104005-node3-44525 (node3:44525) with 1 core(s)
+26/12/12 10:58:31 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212105831-0006/3 on hostPort node3:44525 with 1 core(s), 1024.0 MiB RAM
+26/12/12 10:58:32 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/12 10:58:35 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212105831-0006/1 is now RUNNING
+26/12/12 10:58:35 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212105831-0006/0 is now RUNNING
+26/12/12 10:58:35 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212105831-0006/2 is now RUNNING
+26/12/12 10:58:38 INFO SparkContext: Starting job: collect at /app/benchmarks/fault_job.py:30
+26/12/12 10:58:38 INFO DAGScheduler: Got job 0 (collect at /app/benchmarks/fault_job.py:30) with 8 output partitions
+26/12/12 10:58:38 INFO DAGScheduler: Final stage: ResultStage 0 (collect at /app/benchmarks/fault_job.py:30)
+26/12/12 10:58:38 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 10:58:38 INFO DAGScheduler: Missing parents: List()
+26/12/12 10:58:38 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/fault_job.py:30), which has no missing parents
+26/12/12 10:58:39 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 7.4 KiB, free 434.4 MiB)
+26/12/12 10:58:40 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 4.7 KiB, free 434.4 MiB)
+26/12/12 10:58:40 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node0:41827 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 10:58:40 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1585
+26/12/12 10:58:41 INFO DAGScheduler: Submitting 8 missing tasks from ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/fault_job.py:30) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+26/12/12 10:58:41 INFO TaskSchedulerImpl: Adding task set 0.0 with 8 tasks resource profile 0
+26/12/12 10:58:42 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212105831-0006/3 is now RUNNING
+26/12/12 10:58:56 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/12 10:59:01 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.3:55080) with ID 2,  ResourceProfileId 0
+26/12/12 10:59:03 INFO BlockManagerMasterEndpoint: Registering block manager node4:42673 with 434.4 MiB RAM, BlockManagerId(2, node4, 42673, None)
+26/12/12 10:59:03 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.6:42954) with ID 0,  ResourceProfileId 0
+26/12/12 10:59:03 INFO BlockManagerMasterEndpoint: Registering block manager node1:43885 with 434.4 MiB RAM, BlockManagerId(0, node1, 43885, None)
+26/12/12 10:59:04 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (node4, executor 2, partition 0, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:04 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (node1, executor 0, partition 1, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.5:54916) with ID 1,  ResourceProfileId 0
+26/12/12 10:59:06 INFO BlockManagerMasterEndpoint: Registering block manager node2:39497 with 434.4 MiB RAM, BlockManagerId(1, node2, 39497, None)
+26/12/12 10:59:07 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (node2, executor 1, partition 2, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:07 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.4:38646) with ID 3,  ResourceProfileId 0
+26/12/12 10:59:08 INFO BlockManagerMasterEndpoint: Registering block manager node3:36733 with 434.4 MiB RAM, BlockManagerId(3, node3, 36733, None)
+26/12/12 10:59:08 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node1:43885 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 10:59:08 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node4:42673 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 10:59:09 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (node3, executor 3, partition 3, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:13 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node2:39497 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 10:59:13 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node3:36733 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 10:59:27 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (node3, executor 3, partition 4, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:27 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (node2, executor 1, partition 5, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:27 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (node1, executor 0, partition 6, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:27 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (node4, executor 2, partition 7, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 10:59:28 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 19033 ms on node3 (executor 3) (1/8)
+26/12/12 10:59:28 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 24198 ms on node4 (executor 2) (2/8)
+26/12/12 10:59:28 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 23338 ms on node1 (executor 0) (3/8)
+26/12/12 10:59:28 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 21150 ms on node2 (executor 1) (4/8)
+26/12/12 10:59:28 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 41011
+26/12/12 10:59:29 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 1913 ms on node3 (executor 3) (5/8)
+26/12/12 10:59:29 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 1860 ms on node2 (executor 1) (6/8)
+26/12/12 10:59:29 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 1867 ms on node1 (executor 0) (7/8)
+26/12/12 10:59:29 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 1901 ms on node4 (executor 2) (8/8)
+26/12/12 10:59:29 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/12 10:59:29 INFO DAGScheduler: ResultStage 0 (collect at /app/benchmarks/fault_job.py:30) finished in 51.014 s
+26/12/12 10:59:29 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 10:59:29 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/12 10:59:29 INFO DAGScheduler: Job 0 finished: collect at /app/benchmarks/fault_job.py:30, took 51.589666 s
+Tasks per worker: {'node1': 2, 'node2': 2, 'node3': 2, 'node4': 2}
+checksum expected=319999600000 got=319999600000
+RESULT: PASS
+TOTAL TIME: 55.91s
+26/12/12 10:59:30 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/12 10:59:30 INFO SparkUI: Stopped Spark web UI at http://node0:4040
+26/12/12 10:59:30 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/12/12 10:59:30 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/12/12 10:59:31 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/12 10:59:31 INFO MemoryStore: MemoryStore cleared
+26/12/12 10:59:31 INFO BlockManager: BlockManager stopped
+26/12/12 10:59:31 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/12 10:59:31 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/12 10:59:32 INFO SparkContext: Successfully stopped SparkContext
+26/12/12 10:59:34 INFO ShutdownHookManager: Shutdown hook called
+26/12/12 10:59:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-0f17344a-ac79-4fca-bfc3-be51f9786d1d/pyspark-e2100fb8-fb3d-43f1-84af-e106b0e26e0f
+26/12/12 10:59:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-0f17344a-ac79-4fca-bfc3-be51f9786d1d
+26/12/12 10:59:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-9297942e-c151-4a20-a95d-f54122b83e03
