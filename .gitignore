@@ -7,3 +7,7 @@ results/*
 __pycache__/
 *.pyc
 .env
+.venv/
+.venv/
+data/raw/
+!results/metrics_serial.json
