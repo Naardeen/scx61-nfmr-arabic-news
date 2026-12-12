@@ -14,7 +14,7 @@
     "validation_macro_f1": 0.9539262293665588,
     "test_macro_f1": 0.9543673930387808,
     "overfit_gap": 0.02135272194689697,
-    "fit_seconds": 30.55
+    "fit_seconds": 28.83
   },
   "naive_bayes": {
     "macro_f1": 0.9295813661356329,
@@ -31,7 +31,7 @@
     "validation_macro_f1": 0.9291142758752565,
     "test_macro_f1": 0.9295813661356329,
     "overfit_gap": 0.004746480304893774,
-    "fit_seconds": 0.28
+    "fit_seconds": 0.27
   },
   "linear_svc": {
     "macro_f1": 0.9580530229138516,
@@ -48,6 +48,6 @@
     "validation_macro_f1": 0.957933016878451,
     "test_macro_f1": 0.9580530229138516,
     "overfit_gap": 0.0399552277340437,
-    "fit_seconds": 24.36
+    "fit_seconds": 23.55
   }
 }

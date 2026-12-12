@@ -1,7 +1,6 @@
 """Deterministic data splitting for Serial and Spark baselines."""
 
 import hashlib
-from sklearn.model_selection import train_test_split
 
 
 def is_test(text: str) -> bool:
@@ -10,6 +9,7 @@ def is_test(text: str) -> bool:
 
 
 def split_data(df):
+    from sklearn.model_selection import train_test_split
     """
     Split a dataframe into train, validation, and test.
 
