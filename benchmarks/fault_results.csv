@@ -1,0 +1,3 @@
+scenario,total_time_s,result
+baseline,112.50,PASS
+killed_node3,201.31,PASS

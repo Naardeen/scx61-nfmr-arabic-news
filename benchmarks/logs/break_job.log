@@ -1,0 +1,70 @@
+26/12/12 10:31:18 INFO SparkContext: Running Spark version 3.5.3
+26/12/12 10:31:18 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/12 10:31:18 INFO SparkContext: Java version 17.0.21.1
+26/12/12 10:31:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 10:31:19 INFO ResourceUtils: ==============================================================
+26/12/12 10:31:19 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 10:31:19 INFO ResourceUtils: ==============================================================
+26/12/12 10:31:19 INFO SparkContext: Submitted application: cluster-check
+26/12/12 10:31:19 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 10:31:19 INFO ResourceProfile: Limiting resource is cpu
+26/12/12 10:31:19 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 10:31:20 INFO SecurityManager: Changing view acls to: root
+26/12/12 10:31:20 INFO SecurityManager: Changing modify acls to: root
+26/12/12 10:31:20 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 10:31:20 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 10:31:20 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/12 10:31:21 INFO Utils: Successfully started service 'sparkDriver' on port 42513.
+26/12/12 10:31:21 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 10:31:22 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 10:31:22 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 10:31:22 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 10:31:22 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 10:31:22 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-fd1bae2a-bb88-48e1-afb2-d6f1b2efdc6c
+26/12/12 10:31:22 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/12 10:31:22 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 10:31:23 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 10:31:23 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 10:31:23 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://node0:7077...
+26/12/12 10:31:24 INFO TransportClientFactory: Successfully created connection to node0/172.20.0.2:7077 after 95 ms (0 ms spent in bootstraps)
+26/12/12 10:31:24 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212103124-0003
+26/12/12 10:31:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40155.
+26/12/12 10:31:24 INFO NettyBlockTransferService: Server created on node0 0.0.0.0:40155
+26/12/12 10:31:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 10:31:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, node0, 40155, None)
+26/12/12 10:31:24 INFO BlockManagerMasterEndpoint: Registering block manager node0:40155 with 434.4 MiB RAM, BlockManagerId(driver, node0, 40155, None)
+26/12/12 10:31:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, node0, 40155, None)
+26/12/12 10:31:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, node0, 40155, None)
+26/12/12 10:31:25 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/12 10:31:29 INFO SparkContext: Starting job: collect at /app/benchmarks/cluster_check.py:15
+26/12/12 10:31:29 INFO DAGScheduler: Got job 0 (collect at /app/benchmarks/cluster_check.py:15) with 16 output partitions
+26/12/12 10:31:29 INFO DAGScheduler: Final stage: ResultStage 0 (collect at /app/benchmarks/cluster_check.py:15)
+26/12/12 10:31:29 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 10:31:29 INFO DAGScheduler: Missing parents: List()
+26/12/12 10:31:29 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/cluster_check.py:15), which has no missing parents
+26/12/12 10:31:30 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 7.2 KiB, free 434.4 MiB)
+26/12/12 10:31:30 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 4.6 KiB, free 434.4 MiB)
+26/12/12 10:31:30 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node0:40155 (size: 4.6 KiB, free: 434.4 MiB)
+26/12/12 10:31:30 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1585
+26/12/12 10:31:30 INFO DAGScheduler: Submitting 16 missing tasks from ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/cluster_check.py:15) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/12 10:31:30 INFO TaskSchedulerImpl: Adding task set 0.0 with 16 tasks resource profile 0
+26/12/12 10:31:45 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/12 10:32:00 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/12 10:32:15 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/12 10:32:28 INFO SparkContext: Invoking stop() from shutdown hook
+26/12/12 10:32:28 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/12 10:32:28 INFO SparkUI: Stopped Spark web UI at http://node0:4040
+26/12/12 10:32:29 INFO DAGScheduler: ResultStage 0 (collect at /app/benchmarks/cluster_check.py:15) failed in 59.347 s due to Stage cancelled because SparkContext was shut down
+26/12/12 10:32:29 INFO DAGScheduler: Job 0 failed: collect at /app/benchmarks/cluster_check.py:15, took 59.679911 s
+26/12/12 10:32:29 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/12/12 10:32:29 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/12/12 10:32:29 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/12 10:32:29 INFO MemoryStore: MemoryStore cleared
+26/12/12 10:32:29 INFO BlockManager: BlockManager stopped
+26/12/12 10:32:29 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/12 10:32:29 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/12 10:32:29 INFO SparkContext: Successfully stopped SparkContext
+26/12/12 10:32:29 INFO ShutdownHookManager: Shutdown hook called
+26/12/12 10:32:29 INFO ShutdownHookManager: Deleting directory /tmp/spark-43013b4f-fa26-43fb-8345-f431813ba549
+26/12/12 10:32:29 INFO ShutdownHookManager: Deleting directory /tmp/spark-f7708fd5-5f26-4bb9-bbef-7bf4ca36c8e2
+26/12/12 10:32:29 INFO ShutdownHookManager: Deleting directory /tmp/spark-f7708fd5-5f26-4bb9-bbef-7bf4ca36c8e2/pyspark-0ab19d63-b3c4-41cd-ad6d-e4bac47424ee

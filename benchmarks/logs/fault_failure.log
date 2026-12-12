@@ -1,0 +1,213 @@
+26/12/12 11:03:58 INFO SparkContext: Running Spark version 3.5.3
+26/12/12 11:03:58 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/12 11:03:58 INFO SparkContext: Java version 17.0.21.1
+26/12/12 11:03:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/12 11:03:59 INFO ResourceUtils: ==============================================================
+26/12/12 11:03:59 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/12 11:03:59 INFO ResourceUtils: ==============================================================
+26/12/12 11:03:59 INFO SparkContext: Submitted application: fault-job
+26/12/12 11:03:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/12 11:03:59 INFO ResourceProfile: Limiting resource is cpu
+26/12/12 11:03:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/12 11:03:59 INFO SecurityManager: Changing view acls to: root
+26/12/12 11:03:59 INFO SecurityManager: Changing modify acls to: root
+26/12/12 11:03:59 INFO SecurityManager: Changing view acls groups to: 
+26/12/12 11:03:59 INFO SecurityManager: Changing modify acls groups to: 
+26/12/12 11:03:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/12 11:04:00 INFO Utils: Successfully started service 'sparkDriver' on port 34481.
+26/12/12 11:04:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/12 11:04:01 INFO SparkEnv: Registering BlockManagerMaster
+26/12/12 11:04:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/12 11:04:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/12 11:04:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/12 11:04:01 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5aa001b9-351e-4e02-b892-db9ead88a151
+26/12/12 11:04:01 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/12 11:04:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/12 11:04:02 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/12 11:04:02 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/12 11:04:03 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://node0:7077...
+26/12/12 11:04:03 INFO TransportClientFactory: Successfully created connection to node0/172.20.0.2:7077 after 207 ms (0 ms spent in bootstraps)
+26/12/12 11:04:04 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261212110404-0008
+26/12/12 11:04:04 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34697.
+26/12/12 11:04:04 INFO NettyBlockTransferService: Server created on node0 0.0.0.0:34697
+26/12/12 11:04:04 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/12 11:04:04 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, node0, 34697, None)
+26/12/12 11:04:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212110404-0008/0 on worker-20261212092633-node1-32991 (node1:32991) with 1 core(s)
+26/12/12 11:04:04 INFO BlockManagerMasterEndpoint: Registering block manager node0:34697 with 434.4 MiB RAM, BlockManagerId(driver, node0, 34697, None)
+26/12/12 11:04:04 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, node0, 34697, None)
+26/12/12 11:04:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212110404-0008/0 on hostPort node1:32991 with 1 core(s), 1024.0 MiB RAM
+26/12/12 11:04:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212110404-0008/1 on worker-20261212092626-node2-44959 (node2:44959) with 1 core(s)
+26/12/12 11:04:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212110404-0008/1 on hostPort node2:44959 with 1 core(s), 1024.0 MiB RAM
+26/12/12 11:04:04 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, node0, 34697, None)
+26/12/12 11:04:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212110404-0008/2 on worker-20261212092622-node4-45575 (node4:45575) with 1 core(s)
+26/12/12 11:04:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212110404-0008/2 on hostPort node4:45575 with 1 core(s), 1024.0 MiB RAM
+26/12/12 11:04:04 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261212110404-0008/3 on worker-20261212104005-node3-44525 (node3:44525) with 1 core(s)
+26/12/12 11:04:04 INFO StandaloneSchedulerBackend: Granted executor ID app-20261212110404-0008/3 on hostPort node3:44525 with 1 core(s), 1024.0 MiB RAM
+26/12/12 11:04:08 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212110404-0008/3 is now RUNNING
+26/12/12 11:04:08 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212110404-0008/1 is now RUNNING
+26/12/12 11:04:08 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/12 11:04:21 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212110404-0008/2 is now RUNNING
+26/12/12 11:04:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212110404-0008/0 is now RUNNING
+26/12/12 11:04:26 INFO SparkContext: Starting job: collect at /app/benchmarks/fault_job.py:30
+26/12/12 11:04:27 INFO DAGScheduler: Got job 0 (collect at /app/benchmarks/fault_job.py:30) with 48 output partitions
+26/12/12 11:04:27 INFO DAGScheduler: Final stage: ResultStage 0 (collect at /app/benchmarks/fault_job.py:30)
+26/12/12 11:04:27 INFO DAGScheduler: Parents of final stage: List()
+26/12/12 11:04:27 INFO DAGScheduler: Missing parents: List()
+26/12/12 11:04:27 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/fault_job.py:30), which has no missing parents
+26/12/12 11:04:29 INFO AsyncEventQueue: Process of event SparkListenerJobStart(0,1797073467443,WrappedArray(org.apache.spark.scheduler.StageInfo@36ae784d),{spark.rdd.scope={"id":"1","name":"collect"}, callSite.short=collect at /app/benchmarks/fault_job.py:30, spark.rdd.scope.noOverride=true}) by listener AppStatusListener took 2.024301308s.
+26/12/12 11:04:31 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 7.4 KiB, free 434.4 MiB)
+26/12/12 11:04:32 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 4.7 KiB, free 434.4 MiB)
+26/12/12 11:04:32 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node0:34697 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 11:04:32 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1585
+26/12/12 11:04:32 INFO DAGScheduler: Submitting 48 missing tasks from ResultStage 0 (PythonRDD[1] at collect at /app/benchmarks/fault_job.py:30) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/12/12 11:04:32 INFO TaskSchedulerImpl: Adding task set 0.0 with 48 tasks resource profile 0
+26/12/12 11:04:47 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources
+26/12/12 11:04:52 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.4:52944) with ID 3,  ResourceProfileId 0
+26/12/12 11:04:53 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.5:49822) with ID 1,  ResourceProfileId 0
+26/12/12 11:04:55 INFO BlockManagerMasterEndpoint: Registering block manager node3:45217 with 434.4 MiB RAM, BlockManagerId(3, node3, 45217, None)
+26/12/12 11:04:55 INFO BlockManagerMasterEndpoint: Registering block manager node2:35367 with 434.4 MiB RAM, BlockManagerId(1, node2, 35367, None)
+26/12/12 11:04:55 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.6:42784) with ID 0,  ResourceProfileId 0
+26/12/12 11:04:56 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.20.0.3:52428) with ID 2,  ResourceProfileId 0
+26/12/12 11:05:03 INFO AsyncEventQueue: Process of event SparkListenerExecutorMetricsUpdate(driver,WrappedArray(),Map((-1,-1) -> org.apache.spark.executor.ExecutorMetrics@21e1dbe7)) by listener AppStatusListener took 2.312610099s.
+26/12/12 11:05:18 INFO BlockManagerMasterEndpoint: Registering block manager node1:43961 with 434.4 MiB RAM, BlockManagerId(0, node1, 43961, None)
+26/12/12 11:05:19 INFO BlockManagerMasterEndpoint: Registering block manager node4:46533 with 434.4 MiB RAM, BlockManagerId(2, node4, 46533, None)
+26/12/12 11:05:20 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (node3, executor 3, partition 0, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:20 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (node2, executor 1, partition 1, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:20 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (node1, executor 0, partition 2, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:20 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (node4, executor 2, partition 3, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:30 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node4:46533 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 11:05:30 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node3:45217 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 11:05:30 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node2:35367 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 11:05:30 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on node1:43961 (size: 4.7 KiB, free: 434.4 MiB)
+26/12/12 11:05:50 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (node1, executor 0, partition 4, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:51 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (node4, executor 2, partition 5, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:51 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (node2, executor 1, partition 6, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:52 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 32140 ms on node4 (executor 2) (1/48)
+26/12/12 11:05:53 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 32644 ms on node2 (executor 1) (2/48)
+26/12/12 11:05:53 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 32628 ms on node1 (executor 0) (3/48)
+26/12/12 11:05:54 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (node3, executor 3, partition 7, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:54 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 35581 ms on node3 (executor 3) (4/48)
+26/12/12 11:05:55 INFO PythonAccumulatorV2: Connected to AccumulatorServer at host: 127.0.0.1 port: 53207
+26/12/12 11:05:55 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (node4, executor 2, partition 8, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:55 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 4236 ms on node4 (executor 2) (5/48)
+26/12/12 11:05:55 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (node2, executor 1, partition 9, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:55 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 4703 ms on node2 (executor 1) (6/48)
+26/12/12 11:05:56 INFO AsyncEventQueue: Process of event SparkListenerTaskEnd(0,0,ResultTask,Success,org.apache.spark.scheduler.TaskInfo@6cfac288,org.apache.spark.executor.ExecutorMetrics@55bdb9af,org.apache.spark.executor.TaskMetrics@66ef2c15) by listener AppStatusListener took 1.05244785s.
+26/12/12 11:05:56 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (node1, executor 0, partition 10, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:56 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 5399 ms on node1 (executor 0) (7/48)
+26/12/12 11:05:58 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (node4, executor 2, partition 11, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:58 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 2970 ms on node4 (executor 2) (8/48)
+26/12/12 11:05:58 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (node3, executor 3, partition 12, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:58 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 3886 ms on node3 (executor 3) (9/48)
+26/12/12 11:05:58 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (node2, executor 1, partition 13, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:58 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 2616 ms on node2 (executor 1) (10/48)
+26/12/12 11:05:58 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (node1, executor 0, partition 14, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:05:58 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 2465 ms on node1 (executor 0) (11/48)
+26/12/12 11:06:00 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (node4, executor 2, partition 15, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:00 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 2591 ms on node4 (executor 2) (12/48)
+26/12/12 11:06:01 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (node3, executor 3, partition 16, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:01 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 2732 ms on node3 (executor 3) (13/48)
+26/12/12 11:06:01 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (node2, executor 1, partition 17, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:01 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 2781 ms on node2 (executor 1) (14/48)
+26/12/12 11:06:01 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (node1, executor 0, partition 18, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:01 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 2721 ms on node1 (executor 0) (15/48)
+26/12/12 11:06:03 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (node4, executor 2, partition 19, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:03 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 2773 ms on node4 (executor 2) (16/48)
+26/12/12 11:06:04 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (node1, executor 0, partition 20, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:04 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (node2, executor 1, partition 21, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:04 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (node3, executor 3, partition 22, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:04 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 3405 ms on node3 (executor 3) (17/48)
+26/12/12 11:06:04 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 3087 ms on node1 (executor 0) (18/48)
+26/12/12 11:06:04 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 3359 ms on node2 (executor 1) (19/48)
+26/12/12 11:06:33 INFO AsyncEventQueue: Process of event SparkListenerExecutorMetricsUpdate(driver,WrappedArray(),Map((-1,-1) -> org.apache.spark.executor.ExecutorMetrics@6a9e4b41)) by listener AppStatusListener took 1.117682098s.
+26/12/12 11:06:36 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261212110404-0008/3 is now LOST (worker lost: node3:44525 got disassociated)
+26/12/12 11:06:36 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (node1, executor 0, partition 23, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:36 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 32000 ms on node1 (executor 0) (20/48)
+26/12/12 11:06:36 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (node2, executor 1, partition 24, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:36 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 32161 ms on node2 (executor 1) (21/48)
+26/12/12 11:06:36 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (node4, executor 2, partition 25, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:06:36 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 33264 ms on node4 (executor 2) (22/48)
+26/12/12 11:06:37 INFO StandaloneSchedulerBackend: Executor app-20261212110404-0008/3 removed: worker lost: node3:44525 got disassociated
+26/12/12 11:06:38 ERROR TaskSchedulerImpl: Lost executor 3 on node3: worker lost: node3:44525 got disassociated
+26/12/12 11:06:38 INFO StandaloneAppClient$ClientEndpoint: Master removed worker worker-20261212104005-node3-44525: node3:44525 got disassociated
+26/12/12 11:06:38 INFO StandaloneSchedulerBackend: Worker worker-20261212104005-node3-44525 removed: node3:44525 got disassociated
+26/12/12 11:06:38 INFO TaskSetManager: task 22.0 in stage 0.0 (TID 22) failed because while it was being computed, its executor exited for a reason unrelated to the task. Not counting this failure towards the maximum number of failures for the task.
+26/12/12 11:06:39 INFO TaskSchedulerImpl: Handle removed worker worker-20261212104005-node3-44525: node3:44525 got disassociated
+26/12/12 11:06:39 INFO DAGScheduler: Executor lost: 3 (epoch 0)
+26/12/12 11:06:39 INFO BlockManagerMasterEndpoint: Trying to remove executor 3 from BlockManagerMaster.
+26/12/12 11:06:39 INFO BlockManagerMasterEndpoint: Removing block manager BlockManagerId(3, node3, 45217, None)
+26/12/12 11:06:39 INFO BlockManagerMaster: Removed 3 successfully in removeExecutor
+26/12/12 11:06:39 INFO DAGScheduler: Shuffle files lost for host: node3 (epoch 0)
+26/12/12 11:06:42 INFO DAGScheduler: Shuffle files lost for worker worker-20261212104005-node3-44525 on host node3
+26/12/12 11:07:00 INFO TaskSetManager: Starting task 22.1 in stage 0.0 (TID 26) (node1, executor 0, partition 22, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:00 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 24856 ms on node1 (executor 0) (23/48)
+26/12/12 11:07:00 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 27) (node4, executor 2, partition 26, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:00 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 24020 ms on node4 (executor 2) (24/48)
+26/12/12 11:07:00 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 28) (node2, executor 1, partition 27, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:00 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 24267 ms on node2 (executor 1) (25/48)
+26/12/12 11:07:06 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 29) (node1, executor 0, partition 28, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:06 INFO TaskSetManager: Finished task 22.1 in stage 0.0 (TID 26) in 6942 ms on node1 (executor 0) (26/48)
+26/12/12 11:07:06 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 30) (node4, executor 2, partition 29, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:06 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 27) in 6084 ms on node4 (executor 2) (27/48)
+26/12/12 11:07:06 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 31) (node2, executor 1, partition 30, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:06 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 28) in 6145 ms on node2 (executor 1) (28/48)
+26/12/12 11:07:10 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 32) (node1, executor 0, partition 31, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:11 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 29) in 4506 ms on node1 (executor 0) (29/48)
+26/12/12 11:07:11 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 33) (node2, executor 1, partition 32, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:11 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 31) in 4127 ms on node2 (executor 1) (30/48)
+26/12/12 11:07:11 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 34) (node4, executor 2, partition 33, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:11 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 30) in 4707 ms on node4 (executor 2) (31/48)
+26/12/12 11:07:14 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 35) (node4, executor 2, partition 34, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:14 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 34) in 3299 ms on node4 (executor 2) (32/48)
+26/12/12 11:07:15 INFO TaskSetManager: Starting task 35.0 in stage 0.0 (TID 36) (node2, executor 1, partition 35, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:15 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 33) in 4701 ms on node2 (executor 1) (33/48)
+26/12/12 11:07:16 INFO TaskSetManager: Starting task 36.0 in stage 0.0 (TID 37) (node1, executor 0, partition 36, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:16 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 32) in 5303 ms on node1 (executor 0) (34/48)
+26/12/12 11:07:18 INFO TaskSetManager: Starting task 37.0 in stage 0.0 (TID 38) (node4, executor 2, partition 37, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:18 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 35) in 3799 ms on node4 (executor 2) (35/48)
+26/12/12 11:07:18 INFO TaskSetManager: Starting task 38.0 in stage 0.0 (TID 39) (node2, executor 1, partition 38, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:18 INFO TaskSetManager: Finished task 35.0 in stage 0.0 (TID 36) in 3074 ms on node2 (executor 1) (36/48)
+26/12/12 11:07:19 INFO TaskSetManager: Starting task 39.0 in stage 0.0 (TID 40) (node1, executor 0, partition 39, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:19 INFO TaskSetManager: Finished task 36.0 in stage 0.0 (TID 37) in 3047 ms on node1 (executor 0) (37/48)
+26/12/12 11:07:24 INFO TaskSetManager: Starting task 40.0 in stage 0.0 (TID 41) (node1, executor 0, partition 40, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:25 INFO TaskSetManager: Finished task 39.0 in stage 0.0 (TID 40) in 6230 ms on node1 (executor 0) (38/48)
+26/12/12 11:07:25 INFO TaskSetManager: Starting task 41.0 in stage 0.0 (TID 42) (node4, executor 2, partition 41, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:25 INFO TaskSetManager: Finished task 37.0 in stage 0.0 (TID 38) in 7076 ms on node4 (executor 2) (39/48)
+26/12/12 11:07:25 INFO TaskSetManager: Starting task 42.0 in stage 0.0 (TID 43) (node2, executor 1, partition 42, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:25 INFO TaskSetManager: Finished task 38.0 in stage 0.0 (TID 39) in 7038 ms on node2 (executor 1) (40/48)
+26/12/12 11:07:29 INFO TaskSetManager: Starting task 43.0 in stage 0.0 (TID 44) (node1, executor 0, partition 43, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:29 INFO TaskSetManager: Finished task 40.0 in stage 0.0 (TID 41) in 4892 ms on node1 (executor 0) (41/48)
+26/12/12 11:07:29 INFO TaskSetManager: Starting task 44.0 in stage 0.0 (TID 45) (node4, executor 2, partition 44, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:29 INFO TaskSetManager: Finished task 41.0 in stage 0.0 (TID 42) in 4081 ms on node4 (executor 2) (42/48)
+26/12/12 11:07:29 INFO TaskSetManager: Starting task 45.0 in stage 0.0 (TID 46) (node2, executor 1, partition 45, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:29 INFO TaskSetManager: Finished task 42.0 in stage 0.0 (TID 43) in 3915 ms on node2 (executor 1) (43/48)
+26/12/12 11:07:31 INFO TaskSetManager: Starting task 46.0 in stage 0.0 (TID 47) (node1, executor 0, partition 46, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:31 INFO TaskSetManager: Finished task 43.0 in stage 0.0 (TID 44) in 2600 ms on node1 (executor 0) (44/48)
+26/12/12 11:07:32 INFO TaskSetManager: Starting task 47.0 in stage 0.0 (TID 48) (node4, executor 2, partition 47, PROCESS_LOCAL, 8983 bytes) 
+26/12/12 11:07:32 INFO TaskSetManager: Finished task 44.0 in stage 0.0 (TID 45) in 2545 ms on node4 (executor 2) (45/48)
+26/12/12 11:07:32 INFO TaskSetManager: Finished task 45.0 in stage 0.0 (TID 46) in 2802 ms on node2 (executor 1) (46/48)
+26/12/12 11:07:34 INFO TaskSetManager: Finished task 46.0 in stage 0.0 (TID 47) in 2780 ms on node1 (executor 0) (47/48)
+26/12/12 11:07:34 INFO TaskSetManager: Finished task 47.0 in stage 0.0 (TID 48) in 2700 ms on node4 (executor 2) (48/48)
+26/12/12 11:07:34 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/12/12 11:07:34 INFO DAGScheduler: ResultStage 0 (collect at /app/benchmarks/fault_job.py:30) finished in 186.647 s
+26/12/12 11:07:35 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/12/12 11:07:35 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/12/12 11:07:35 INFO DAGScheduler: Job 0 finished: collect at /app/benchmarks/fault_job.py:30, took 189.715625 s
+Tasks per worker: {'node1': 15, 'node2': 14, 'node3': 4, 'node4': 15}
+checksum expected=11519997600000 got=11519997600000
+RESULT: PASS
+TOTAL TIME: 201.31s
+26/12/12 11:07:37 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/12 11:07:37 INFO SparkUI: Stopped Spark web UI at http://node0:4040
+26/12/12 11:07:37 INFO StandaloneSchedulerBackend: Shutting down all executors
+26/12/12 11:07:37 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Asking each executor to shut down
+26/12/12 11:07:38 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/12 11:07:41 INFO MemoryStore: MemoryStore cleared
+26/12/12 11:07:41 INFO BlockManager: BlockManager stopped
+26/12/12 11:07:41 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/12 11:07:42 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/12 11:07:42 INFO SparkContext: Successfully stopped SparkContext
+26/12/12 11:07:45 INFO ShutdownHookManager: Shutdown hook called
+26/12/12 11:07:46 INFO ShutdownHookManager: Deleting directory /tmp/spark-61024cb5-0dc4-4152-983c-530a3d340455/pyspark-54032e21-a43c-4997-b37b-bc6373dab14d
+26/12/12 11:07:46 INFO ShutdownHookManager: Deleting directory /tmp/spark-61024cb5-0dc4-4152-983c-530a3d340455
+26/12/12 11:07:46 INFO ShutdownHookManager: Deleting directory /tmp/spark-b691f1fb-8f97-4624-a297-16b6d5b56588
