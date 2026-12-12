@@ -83,7 +83,8 @@ Full write-up: docs/FAILURE_LOG.md (TODO, Rahma). Evidence and our debugging not
 
 ![Break evidence](docs/screenshots/break-hang-evidence.png)
 
-Fix: keep the executor memory at or below the memory of one worker (`EXEC_MEM <= WORKER_MEM`). Verification: `bash run.sh fix` must print `PASS` (output to be added here after the team runs it).
+Fix: keep the executor memory at or below the memory of one worker (`EXEC_MEM <= WORKER_MEM`). Verification: bash run.sh fix prints PASS (16/16 tasks ran on the workers, 4 per worker).
+![Fix verified](docs/screenshots/break-fix-pass.png)
 
 The shared files are never broken: the bad value lives only inside `break/break_spark.sh`, which runs only when asked.
 
