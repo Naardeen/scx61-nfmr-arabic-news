@@ -117,13 +117,17 @@ def main():
           .select("text", "label")
           .dropna())
 
+    # ---------------- 2) split FIRST, on the ORIGINAL text -----------------
+    # The serial version hashes (md5) the original text, so we must do the same:
+    # if we normalized first, some articles would land in the other set.
+    is_test_udf = F.udf(lambda t: bool(split_module.is_test(t)), BooleanType())
+    df = df.withColumn("is_test", is_test_udf("text"))
+
+    # ---------------- 3) normalize (only after the split is decided) -----------------
     if args.normalize:
         normalize_udf = F.udf(lambda t: norm_module.normalize(t), StringType())
         df = df.withColumn("text", normalize_udf("text"))
 
-    # ---------------- 2) split (same md5 rule as serial) -----------------
-    is_test_udf = F.udf(lambda t: bool(split_module.is_test(t)), BooleanType())
-    df = df.withColumn("is_test", is_test_udf("text"))
     train_df = df.filter(~F.col("is_test")).drop("is_test").repartition(num_partitions)
     test_df = df.filter(F.col("is_test")).drop("is_test").repartition(num_partitions)
 
@@ -131,7 +135,7 @@ def main():
     indexer = StringIndexer(inputCol="label", outputCol="label_idx").fit(df)
     labels = list(indexer.labels)
 
-    # ---------------- 3) features: Tokenizer -> HashingTF -> IDF -----------------
+    # ---------------- 4) features: Tokenizer -> HashingTF -> IDF -----------------
     # 3 stages. IDF is fitted on the TRAIN set only (no leakage from test).
     feature_pipeline = Pipeline(stages=[
         Tokenizer(inputCol="text", outputCol="words"),
@@ -146,7 +150,7 @@ def main():
     n_train, n_test = train_feat.count(), test_feat.count()   # count() forces the work now
     feature_seconds = time.time() - t0
 
-    # ---------------- 4) three models -----------------
+    # ---------------- 5) three models -----------------
     models = {
         "logreg": LogisticRegression(featuresCol="features", labelCol="label_idx", maxIter=20),
         "naive_bayes": NaiveBayes(featuresCol="features", labelCol="label_idx", modelType="multinomial"),
@@ -184,7 +188,7 @@ def main():
     with open(os.path.join(args.out, "labels.json"), "w", encoding="utf-8") as f:
         json.dump(labels, f, ensure_ascii=False)
 
-    # ---------------- 5) write metrics -----------------
+    # ---------------- 6) write metrics -----------------
     report = {
         "engine": "spark",
         "normalize": args.normalize,
