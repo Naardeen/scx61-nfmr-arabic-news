@@ -1,21 +1,33 @@
+
 """Deterministic data splitting for Serial and Spark baselines."""
 
 import hashlib
 
 
 def is_test(text: str) -> bool:
-    """Return True for the shared 20% test set used by Spark and Serial."""
+    """Return True for the shared 20% test set."""
     return int(hashlib.md5(text.encode("utf-8")).hexdigest(), 16) % 5 == 0
 
 
-def split_data(df):
-    from sklearn.model_selection import train_test_split
-    """
-    Split a dataframe into train, validation, and test.
+def is_val(text: str) -> bool:
+    """Return True for approximately 20% of the non-test data."""
+    if is_test(text):
+        return False
 
-    Test: shared deterministic 20% split.
-    Validation: 20% of the remaining data, stratified by label.
-    Train: the remaining 80%.
+    salted_text = "validation:" + text
+    return (
+        int(hashlib.md5(salted_text.encode("utf-8")).hexdigest(), 16) % 5
+        == 0
+    )
+
+
+def split_data(df):
+    """
+    Split data deterministically into train, validation, and test.
+
+    Test: approximately 20% using the shared MD5 rule.
+    Validation: approximately 20% of the non-test data.
+    Train: all remaining rows.
     """
     required = {"text", "label"}
     if not required.issubset(df.columns):
@@ -25,16 +37,11 @@ def split_data(df):
         raise ValueError("Dataset contains missing text or label values.")
 
     test_mask = df["text"].apply(is_test)
+    val_mask = df["text"].apply(is_val)
 
     test = df.loc[test_mask].copy()
-    remaining = df.loc[~test_mask].copy()
-
-    train, validation = train_test_split(
-        remaining,
-        test_size=0.20,
-        random_state=42,
-        stratify=remaining["label"],
-    )
+    validation = df.loc[val_mask].copy()
+    train = df.loc[~test_mask & ~val_mask].copy()
 
     return (
         train.reset_index(drop=True),
