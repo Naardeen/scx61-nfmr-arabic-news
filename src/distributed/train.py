@@ -123,13 +123,24 @@ def main():
     is_test_udf = F.udf(lambda t: bool(split_module.is_test(t)), BooleanType())
     df = df.withColumn("is_test", is_test_udf("text"))
 
+    # Optional validation set: used only if split.py defines is_val(text).
+    # Without it, Spark trains on train+validation together (everything except test).
+    has_val = hasattr(split_module, "is_val")
+    if has_val:
+        is_val_udf = F.udf(lambda t: bool(split_module.is_val(t)), BooleanType())
+        df = df.withColumn("is_val", F.when(F.col("is_test"), False).otherwise(is_val_udf("text")))
+    else:
+        df = df.withColumn("is_val", F.lit(False))
+
     # ---------------- 3) normalize (only after the split is decided) -----------------
     if args.normalize:
         normalize_udf = F.udf(lambda t: norm_module.normalize(t), StringType())
         df = df.withColumn("text", normalize_udf("text"))
 
-    train_df = df.filter(~F.col("is_test")).drop("is_test").repartition(num_partitions)
-    test_df = df.filter(F.col("is_test")).drop("is_test").repartition(num_partitions)
+    cols = ["is_test", "is_val"]
+    train_df = df.filter(~F.col("is_test") & ~F.col("is_val")).drop(*cols).repartition(num_partitions)
+    val_df = df.filter(F.col("is_val")).drop(*cols).repartition(num_partitions) if has_val else None
+    test_df = df.filter(F.col("is_test")).drop(*cols).repartition(num_partitions)
 
     # label text -> number (0..6). Only a mapping, so we fit it on all labels.
     indexer = StringIndexer(inputCol="label", outputCol="label_idx").fit(df)
@@ -147,12 +158,15 @@ def main():
     feature_model = feature_pipeline.fit(train_df)
     train_feat = indexer.transform(feature_model.transform(train_df)).select("features", "label_idx").cache()
     test_feat = indexer.transform(feature_model.transform(test_df)).select("features", "label_idx").cache()
+    val_feat = (indexer.transform(feature_model.transform(val_df)).select("features", "label_idx").cache()
+                if has_val else None)
     n_train, n_test = train_feat.count(), test_feat.count()   # count() forces the work now
+    n_val = val_feat.count() if has_val else 0
     feature_seconds = time.time() - t0
 
     # ---------------- 5) three models -----------------
     models = {
-        "logreg": LogisticRegression(featuresCol="features", labelCol="label_idx", maxIter=20),
+        "logistic_regression": LogisticRegression(featuresCol="features", labelCol="label_idx", maxIter=20),
         "naive_bayes": NaiveBayes(featuresCol="features", labelCol="label_idx", modelType="multinomial"),
         # LinearSVC is binary only in Spark, so OneVsRest trains one SVC per class
         "linear_svc": OneVsRest(featuresCol="features", labelCol="label_idx",
@@ -167,13 +181,20 @@ def main():
 
         test_report = f1_report(model.transform(test_feat), labels)
         train_report = f1_report(model.transform(train_feat), labels)   # to check overfitting
+        val_report = f1_report(model.transform(val_feat), labels) if has_val else None
 
+        # same meaning as the serial file: gap = train F1 - validation F1
+        # (if there is no validation set, we use the test set and say so)
+        compare = val_report if has_val else test_report
         results[name] = {
             "macro_f1": test_report["macro_f1"],
-            "accuracy": test_report["accuracy"],
             "per_class_f1": test_report["per_class_f1"],
             "train_macro_f1": train_report["macro_f1"],
-            "overfit_gap": train_report["macro_f1"] - test_report["macro_f1"],
+            "validation_macro_f1": val_report["macro_f1"] if has_val else None,
+            "test_macro_f1": test_report["macro_f1"],
+            "overfit_gap": train_report["macro_f1"] - compare["macro_f1"],
+            "overfit_gap_basis": "validation" if has_val else "test",
+            "accuracy": test_report["accuracy"],
             "fit_seconds": fit_seconds,
         }
         print(f"[{name}] test macro_f1={test_report['macro_f1']:.4f} "
@@ -189,20 +210,23 @@ def main():
         json.dump(labels, f, ensure_ascii=False)
 
     # ---------------- 6) write metrics -----------------
-    report = {
+    os.makedirs(os.path.dirname(args.results) or ".", exist_ok=True)
+    with open(args.results, "w", encoding="utf-8") as f:       # same keys as metrics_serial.json
+        json.dump(results, f, ensure_ascii=False, indent=2)
+    run_info = {
         "engine": "spark",
         "normalize": args.normalize,
         "total_cores": total_cores,
         "partitions": num_partitions,
         "num_features": args.num_features,
         "n_train": n_train,
+        "n_validation": n_val,
         "n_test": n_test,
         "feature_seconds": feature_seconds,
-        "models": results,
     }
-    os.makedirs(os.path.dirname(args.results) or ".", exist_ok=True)
-    with open(args.results, "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2)
+    run_path = os.path.join(os.path.dirname(args.results), "run_spark.json")
+    with open(run_path, "w", encoding="utf-8") as f:
+        json.dump(run_info, f, ensure_ascii=False, indent=2)
     print(f"wrote {args.results}")
     spark.stop()
     # keep this as the LAST printed line (the benchmark script reads it)

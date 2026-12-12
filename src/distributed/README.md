@@ -32,7 +32,7 @@ Input: a CSV with the columns `text,label`.
    - Logistic Regression
    - Naive Bayes (multinomial)
    - Linear SVC wrapped in `OneVsRest` (Spark's LinearSVC is binary only, so it trains one SVC per category)
-6. **Metrics** for every model, on test and on train. The gap between them is the overfitting check.
+6. **Metrics** for every model, on train and test (and validation when available). The train-vs-validation/test gap is the overfitting check.
 
 ## Partitions
 
@@ -40,9 +40,12 @@ Input: a CSV with the columns `text,label`.
 
 ## Output
 
-- `results/metrics_spark.json`: setup (`normalize`, `total_cores`, `partitions`, `n_train`, `n_test`, `feature_seconds`) and, for each model: `macro_f1`, `accuracy`, `per_class_f1`, `train_macro_f1`, `overfit_gap`, `fit_seconds`.
+- `results/metrics_spark.json`: same layout as `results/metrics_serial.json`. One entry per model (`logistic_regression`, `naive_bayes`, `linear_svc`) with `macro_f1` (test), `per_class_f1`, `train_macro_f1`, `validation_macro_f1`, `test_macro_f1`, `overfit_gap`, `fit_seconds` (plus `accuracy` and `overfit_gap_basis`).
+- `results/run_spark.json`: how the run was set up (`normalize`, `total_cores`, `partitions`, `n_train`, `n_validation`, `n_test`, `feature_seconds`).
 - `models/spark/<model>/`: the full saved pipeline (tokenizer, TF, IDF, classifier). `models/spark/labels.json` maps the predicted number back to the category name.
 - The last printed line is always `TOTAL TIME: <seconds>s`.
+
+Validation set: if `src/common/split.py` defines `is_val(text)`, Spark uses it and reports `validation_macro_f1`, and `overfit_gap` = train F1 - validation F1 (like the serial file). If it does not, Spark trains on train + validation together, `validation_macro_f1` is `null`, and `overfit_gap` is train F1 - test F1 (`overfit_gap_basis` says which one was used).
 
 For the web page: apply `normalize()` to the input text first if the model was trained with `--normalize`, load a model with `PipelineModel.load`, and use `labels.json` to get the category name.
 
