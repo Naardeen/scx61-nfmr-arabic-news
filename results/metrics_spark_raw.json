@@ -1,0 +1,59 @@
+{
+  "logistic_regression": {
+    "macro_f1": 0.929512501790153,
+    "per_class_f1": {
+      "Finance": 0.9260704666630022,
+      "Sports": 0.9880939009322701,
+      "Politics": 0.8881711748082357,
+      "Medical": 0.9488528730793517,
+      "Tech": 0.9112605771316988,
+      "Culture": 0.9133650290544111,
+      "Religion": 0.9307734908621008
+    },
+    "train_macro_f1": 0.9998347511903999,
+    "validation_macro_f1": 0.9260623945850706,
+    "test_macro_f1": 0.929512501790153,
+    "overfit_gap": 0.07377235660532933,
+    "overfit_gap_basis": "validation",
+    "accuracy": 0.9355802927231499,
+    "fit_seconds": 30.510795831680298
+  },
+  "naive_bayes": {
+    "macro_f1": 0.908272575215174,
+    "per_class_f1": {
+      "Finance": 0.9017899199246349,
+      "Sports": 0.9691731489484299,
+      "Politics": 0.8416981471487677,
+      "Medical": 0.9407936174679824,
+      "Tech": 0.912917427252228,
+      "Culture": 0.8703054581872809,
+      "Religion": 0.9212303075768943
+    },
+    "train_macro_f1": 0.91229628635365,
+    "validation_macro_f1": 0.9060663874321433,
+    "test_macro_f1": 0.908272575215174,
+    "overfit_gap": 0.006229898921506716,
+    "overfit_gap_basis": "validation",
+    "accuracy": 0.912466501752216,
+    "fit_seconds": 4.112778425216675
+  },
+  "linear_svc": {
+    "macro_f1": 0.9405439791935589,
+    "per_class_f1": {
+      "Finance": 0.9398002538211112,
+      "Sports": 0.987866927592955,
+      "Politics": 0.9070399838855876,
+      "Medical": 0.9528292019663215,
+      "Tech": 0.9292709466811752,
+      "Culture": 0.9285333333333334,
+      "Religion": 0.9384672070744289
+    },
+    "train_macro_f1": 0.9752465059242207,
+    "validation_macro_f1": 0.9383316073724742,
+    "test_macro_f1": 0.9405439791935589,
+    "overfit_gap": 0.036914898551746456,
+    "overfit_gap_basis": "validation",
+    "accuracy": 0.9458616780045351,
+    "fit_seconds": 75.75509643554688
+  }
+}
