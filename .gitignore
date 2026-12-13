@@ -12,3 +12,4 @@ data/raw/
 
 # Spark models are rebuilt by training (can be tens of MB); the small serial model in models/serial/ IS tracked
 models/spark/
+!results/metrics_spark.json
