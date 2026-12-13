@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# One entry point for the SCx61 NFMR project
 set -e
 
 cd "$(dirname "$0")"
@@ -33,9 +34,9 @@ case "$1" in
         x env PYTHONPATH=/app python /app/src/serial/train.py "$@"
         ;;
     distributed)
-        N="${2:?usage: bash run.sh distributed N}"
-        shift 2
-        x spark-submit --master "$MASTER" $SPARK_MEM --total-executor-cores "$N" /app/src/distributed/train.py "$@"
+        echo "Distributed training is not implemented yet."
+        echo "src/distributed/train.py is missing."
+        exit 1
         ;;
     bench)
         shift
@@ -57,7 +58,7 @@ case "$1" in
         docker compose down
         ;;
     *)
-        echo "usage: bash run.sh up|status|workers|check|ssh-test|serial|distributed N|bench|test|fault|break|fix|down"
+        echo "usage: bash run.sh up|status|workers|check|ssh-test|serial|distributed|bench|test|fault|break|fix|down"
         exit 1
         ;;
 esac
