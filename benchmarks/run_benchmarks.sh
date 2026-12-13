@@ -22,4 +22,4 @@ for N in 1 2 4; do
     echo "workers=$N run=$R wall=${wall}s train=${train:-n/a}"
   done
 done
-python3 benchmarks/analyze.py
+docker compose exec -T node0 python /app/benchmarks/analyze.py   # inside the container: it has pandas + matplotlib
