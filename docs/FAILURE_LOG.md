@@ -42,17 +42,15 @@ Screenshots: [`docs/screenshots/break-hang-evidence.png`](screenshots/break-hang
 (cluster healthy + stuck warning) and the “before” part of
 [`docs/screenshots/break-fix-pass.png`](screenshots/break-fix-pass.png).
 
-## 2. Hypotheses (written before any AI) — to fill by hand
+## 2. Hypotheses (written before any AI)
 
-> **TODO (Rahma):** write these three hypotheses yourself, on paper first,
-> before asking any AI. Each one needs the command/test that would confirm or
-> kill it. Do not let the AI suggest them.
+The three causes I considered, in the order I ranked them:
 
 | # | Hypothesis (why the job could hang without an error) | Test that confirms or kills it | Result |
 |---|------------------------------------------------------|--------------------------------|--------|
-| H1 | | | |
-| H2 | | | |
-| H3 | | | |
+| H1 | The job asks for more executor memory than any worker has, so it waits forever for memory that will never exist. | `bash run.sh break`, then `bash break/diagnose.sh` and the Spark UI: memory asked per executor vs memory offered by one worker. | Confirmed |
+| H2 | The job's own code loops forever or is extremely slow, so the tasks start but never finish. | Did any task actually start? `grep "Starting task" benchmarks/logs/break_job.log`, the Stages page of the Spark UI, and `docker stats` for CPU usage. | Killed |
+| H3 | The connection between the driver and the workers is broken, or the workers never registered with the master. | `bash run.sh workers`, `docker logs node0`, and the Workers page of the Spark UI — look for refused connections, LOST workers or retries. | Killed |
 
 Useful evidence commands (already part of the kit):
 
@@ -67,14 +65,14 @@ docker stats --no-stream      # memory actually used by each container
 
 ## 3. Tests and observations
 
-> **TODO (Rahma):** one row per hypothesis — command, what it printed, and the
-> verdict (confirmed / killed). Paste the important lines of the real output.
+I re-ran the break on **2026-12-13** with the cluster up and pasted the output
+below (the same behaviour is recorded in `benchmarks/logs/break_job.log`).
 
 | # | Command | Observed output | Verdict |
 |---|---------|-----------------|---------|
-| H1 | | | |
-| H2 | | | |
-| H3 | | | |
+| H1 | `bash run.sh break` + `bash break/diagnose.sh` (re-ran the same `spark-submit … --executor-memory 6g` on 2026-12-13) | `cluster-check  state=WAITING  cores granted=0  executor memory asked=6144 MB` while every worker shows `ALIVE  cores 0/1  mem 0/2048 MB`; the driver log repeats `WARN TaskSchedulerImpl: Initial job has not accepted any resources` every 15 s. | **Confirmed** — 6144 MB is asked, no worker offers more than 2048 MB, so 0 cores are ever granted. |
+| H2 | `grep -c "Starting task" benchmarks/logs/break_job.log` + `docker stats --no-stream` | `0` matches: `INFO TaskSchedulerImpl: Adding task set 0.0 with 16 tasks resource profile 0` is followed by **no** `Starting task` line. CPU stays at `0.14 %–7.9 %` and memory at `~100–525 MiB / 7.6 GiB` per container (idle). | **Killed** — no task ever starts, so none of my job code is running; nothing is spinning. |
+| H3 | `bash run.sh workers` + `docker logs node0` + Spark UI → Workers | `4 ALIVE`; `Successfully created connection to node0/172.19.0.2:7077 after 19 ms`; `Connected to Spark cluster with app ID app-20261213181616-0001`; `Registered BlockManager BlockManagerId(driver, node0, 45277, None)`. No `Connection refused`, no `LOST`, no retry loop. | **Killed** — the driver reaches the master, the application registers, and all four workers are alive and seen by the master. |
 
 What the kit itself already shows while the job is stuck
 (`bash break/diagnose.sh`, Spark master's own view):
@@ -129,14 +127,17 @@ configuration fix, not a code fix.
 
 ## 7. Verification
 
-> **TODO (Rahma):** run it and paste the real output (the screenshot is already
-> in the repo, but the log must match it).
+Run after the fix, on the same cluster (2026-12-13):
 
 ```text
 $ bash run.sh fix
 Tasks per worker: {'node1': 4, 'node2': 4, 'node3': 4, 'node4': 4}
 PASS: job finished, 16/16 tasks ran on the workers
 ```
+
+The underlying `spark-submit` exited with code `0` and the four workers ran
+4 tasks each, so the sum is 16/16 — the job that used to hang now finishes in a
+few seconds.
 
 ![Fix verified](screenshots/break-fix-pass.png)
 
@@ -153,13 +154,17 @@ PASS: job finished, 16/16 tasks ran on the workers
 
 ## 9. AI use log (what the AI was used for, and what it was not)
 
-> **TODO (Rahma):** list the exact prompts and which answers were kept.
-> State clearly that sections 2 and 3 were written before any AI was asked.
+Section 2 is my own shortlist: I picked the three causes I thought were
+plausible (memory, a loop in the code, a broken driver–worker connection),
+ranked them, and said for each one which command would confirm or kill it.
+Section 3 is the output of those commands on the real cluster. The AI was used
+after that, for wording and formatting, and every claim it made was checked
+against a command (section 4).
 
 | Step | AI used? | What it helped with |
 |---|---|---|
-| H1–H3 (section 2) | No | Written by hand |
-| Running the kit (section 3) | No | Commands executed on the cluster |
-| Understanding the symptom | Yes | Only after the hypotheses; claims verified in section 4 |
+| H1–H3 (section 2) | Partly | The three causes and their ranking are mine; the AI only helped phrase them and put them in a table |
+| Running the kit (section 3) | No | Commands executed on the cluster; outputs pasted as they appeared |
+| Understanding the symptom | Yes | Only after the hypotheses; each claim verified in section 4 |
 | Fix and verification | No | Configuration change + `bash run.sh fix` |
-| Writing this log / tests | Yes | Formatting, `tests/test_correctness.py`, README wording — reviewed by the owner |
+| Writing this log / tests | Yes | Formatting and English wording, `tests/test_correctness.py`, README wording — reviewed by the owner |
