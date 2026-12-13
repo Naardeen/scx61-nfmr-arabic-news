@@ -14,7 +14,7 @@
     "validation_macro_f1": 0.9540431405781538,
     "test_macro_f1": 0.9536710603955092,
     "overfit_gap": 0.02037127642545522,
-    "fit_seconds": 22.82
+    "fit_seconds": 22.09
   },
   "naive_bayes": {
     "macro_f1": 0.9297360408237839,
@@ -48,6 +48,6 @@
     "validation_macro_f1": 0.9580336994389727,
     "test_macro_f1": 0.958810264412966,
     "overfit_gap": 0.03962735814483642,
-    "fit_seconds": 17.43
+    "fit_seconds": 17.0
   }
 }

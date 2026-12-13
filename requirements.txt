@@ -5,3 +5,4 @@ scikit-learn==1.5.2
 pyarrow==17.0.0
 matplotlib==3.9.2
 datasets==3.1.0
+joblib==1.5.3

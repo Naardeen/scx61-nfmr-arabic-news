@@ -1,9 +1,11 @@
+
 """Train and evaluate serial Arabic text classification baselines."""
 
 import json
 import time
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -18,6 +20,7 @@ from src.common.split import split_data
 
 DATA_PATH = Path("data/sanad.csv")
 OUTPUT_PATH = Path("results/metrics_serial.json")
+MODEL_DIR = Path("models/serial")
 
 
 def evaluate(y_true, y_pred, labels):
@@ -39,6 +42,8 @@ def evaluate(y_true, y_pred, labels):
 
 
 def main():
+    total_start = time.perf_counter()
+
     print("Loading SANAD dataset...")
     df = pd.read_csv(DATA_PATH)
 
@@ -84,12 +89,15 @@ def main():
     }
 
     results = {}
+    best_model = None
+    best_model_name = None
+    best_validation_f1 = -1.0
 
     for name, model in models.items():
         print(f"\nTraining {name}...")
-        start = time.time()
+        start = time.perf_counter()
         model.fit(X_train, y_train)
-        fit_seconds = time.time() - start
+        fit_seconds = time.perf_counter() - start
 
         print("Evaluating training set...")
         train_pred = model.predict(X_train)
@@ -128,12 +136,35 @@ def main():
         print(f"Overfit gap: {results[name]['overfit_gap']:.4f}")
         print(f"Fit time: {fit_seconds:.2f} seconds")
 
+        # Select the best model using validation F1 only.
+        if validation_metrics["macro_f1"] > best_validation_f1:
+            best_validation_f1 = validation_metrics["macro_f1"]
+            best_model = model
+            best_model_name = name
+
+    # Save the best model and its fitted TF-IDF vectorizer.
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+    model_path = MODEL_DIR / "model.joblib"
+    vectorizer_path = MODEL_DIR / "vectorizer.joblib"
+
+    joblib.dump(best_model, model_path)
+    joblib.dump(vectorizer, vectorizer_path)
+
+    print(f"\nBest model: {best_model_name}")
+    print(f"Best validation Macro F1: {best_validation_f1:.4f}")
+    print(f"Model saved to: {model_path}")
+    print(f"Vectorizer saved to: {vectorizer_path}")
+
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     with OUTPUT_PATH.open("w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
-    print(f"\nResults saved to: {OUTPUT_PATH}")
+    print(f"Results saved to: {OUTPUT_PATH}")
+
+    total_seconds = time.perf_counter() - total_start
+    print(f"TOTAL TIME: {total_seconds:.2f}s")
 
 
 if __name__ == "__main__":

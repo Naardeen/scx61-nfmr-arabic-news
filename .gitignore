@@ -1,7 +1,5 @@
 data/*.csv
 !data/sample/*.csv
-models/*
-!models/.gitkeep
 results/*
 !results/.gitkeep
 __pycache__/
