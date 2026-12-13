@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arabic news classification on a Spark cluster</title>
+<style>
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #102027; background: #ffffff; }
+  .slide {
+    width: 1280px; height: 720px; padding: 56px 64px;
+    page-break-after: always; position: relative; overflow: hidden;
+    background: #ffffff;
+  }
+  .slide:last-child { page-break-after: auto; }
+  h1 { font-size: 46px; margin: 0 0 18px; line-height: 1.15; }
+  h2 { font-size: 38px; margin: 0 0 26px; color: #0d47a1; }
+  p, li { font-size: 24px; line-height: 1.5; }
+  ul { margin: 0 0 18px 26px; padding: 0; }
+  li { margin-bottom: 10px; }
+  .kicker { font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: #607d8b; margin-bottom: 16px; }
+  .accent { color: #0d47a1; font-weight: 700; }
+  .warn { color: #b71c1c; font-weight: 700; }
+  .ok { color: #1b5e20; font-weight: 700; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 21px; background: #f5f7f8; padding: 14px 18px; border-left: 5px solid #0d47a1; white-space: pre-wrap; }
+  .note { font-size: 18px; color: #546e7a; margin-top: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .card { border: 1.5px solid #cfd8dc; border-radius: 14px; padding: 20px 24px; background: #fafbfc; }
+  .card h3 { margin: 0 0 10px; font-size: 24px; color: #263238; }
+  .card p, .card li { font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #cfd8dc; }
+  th { color: #0d47a1; font-size: 20px; text-transform: uppercase; letter-spacing: .05em; }
+  .footer { position: absolute; left: 64px; right: 64px; bottom: 24px; display: flex; justify-content: space-between; font-size: 16px; color: #78909c; }
+  .num { position: absolute; right: 56px; bottom: 44px; font-size: 92px; font-weight: 800; color: #eceff1; z-index: 0; }
+  .content { position: relative; z-index: 1; }
+  .arch { display: block; width: 100%; max-height: 470px; object-fit: contain; border: 1px solid #cfd8dc; border-radius: 10px; }
+  .title-slide { display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 55%, #e8f5e9 100%); }
+  .title-slide h1 { font-size: 54px; max-width: 950px; }
+  .title-slide .who { font-size: 26px; color: #37474f; margin-top: 12px; }
+  .title-slide .ar { font-size: 28px; color: #0d47a1; margin-top: 28px; direction: rtl; }
+  .two-col { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: start; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 18px; font-weight: 700; }
+  .bad { background: #ffebee; color: #b71c1c; }
+  .good { background: #e8f5e9; color: #1b5e20; }
+</style>
+</head>
+<body>
+
+<section class="slide title-slide">
+  <div class="content">
+    <div class="kicker">SCx61 Distributed Computing · Fall 2026</div>
+    <h1>Arabic news classification on a 4-worker Spark cluster</h1>
+    <div class="who">Team NFMR — Nardeen · Farah · Mahmoud · David · Rahma</div>
+    <div class="ar">تصنيف الأخبار العربية على عنقود Spark</div>
+    <p class="note">Serial baseline vs Spark MLlib · one deterministic split · a real debugging story</p>
+  </div>
+  <div class="footer"><span>BFCAI Benha University</span><span>1 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">02</div>
+  <div class="content">
+    <h2>The problem</h2>
+    <div class="two-col">
+      <div>
+        <p>Arabic writes the same word in several ways:</p>
+        <ul>
+          <li>alef: <span class="accent">أ إ آ ا</span></li>
+          <li><span class="accent">ة ↔ ه</span> and <span class="accent">ى ↔ ي</span></li>
+          <li>optional diacritics (tashkeel) and tatweel <span class="accent">ـ</span></li>
+        </ul>
+        <p>A classifier that treats every variant as a different word splits its evidence and learns less.</p>
+        <p class="note">Both pipelines keep the raw text: no normalization step.</p>
+      </div>
+      <div class="card">
+        <h3>Task</h3>
+        <p>Classify Arabic news into 7 categories:</p>
+        <p><b>Culture · Finance · Medical · Politics · Religion · Sports · Tech</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>2 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">03</div>
+  <div class="content">
+    <h2>Dataset — SANAD</h2>
+    <ul>
+      <li>SANAD (Einea, Elnagar &amp; Al-Debsi, 2019), CC BY 4.0</li>
+      <li><b>194,299</b> articles after cleaning · columns <span class="mono" style="display:inline;padding:2px 6px">text,label</span></li>
+      <li>Deterministic split: <b>md5(text) % 5</b> → train ≈ 60% · validation ≈ 20% · test ≈ 20%</li>
+      <li>The serial baseline and the Spark job read the <b>same split</b>, so the comparison measures the engine, not the data.</li>
+    </ul>
+    <p class="note">The dataset is not in the repo: download it from Mendeley (or the 45,500-row HuggingFace sample), then run <b>data/convert.py</b> and <b>data/clean.py</b>.</p>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>3 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">04</div>
+  <div class="content">
+    <h2>Cluster architecture</h2>
+    <img class="arch" src="architecture.png" alt="Architecture: node0 master + 4 workers, shared /app volume">
+    <p class="note">One Docker image, 5 containers · <b>node0</b> = Spark master + driver · <b>node1..4</b> = one core each · repo mounted at <b>/app</b> · <b>run.sh</b> sets the cores with <b>--total-executor-cores N</b>.</p>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>4 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">05</div>
+  <div class="content">
+    <h2>One pipeline, two engines</h2>
+    <table>
+      <tr><th></th><th>Serial baseline</th><th>Spark job</th></tr>
+      <tr><td>Features</td><td>TF-IDF, 1–2 grams, 100k</td><td>Tokenizer → HashingTF (2¹⁸) → IDF</td></tr>
+      <tr><td>Models</td><td>LogReg · MultinomialNB · LinearSVC</td><td>The same three (SVC via OneVsRest)</td></tr>
+      <tr><td>Metrics</td><td colspan="2">macro-F1 · per-class F1 · train macro-F1 · overfit gap (train − validation)</td></tr>
+      <tr><td>Outputs</td><td>results/metrics_serial.json</td><td>results/metrics_spark.json + models/spark/</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>5 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">06</div>
+  <div class="content">
+    <h2>What broke: a job that hangs with no error</h2>
+    <div class="two-col">
+      <div>
+        <p><span class="badge good">cluster healthy</span> 5 containers up · 4 workers ALIVE</p>
+        <p><b>bash run.sh break</b> submits the same job with <span class="warn">--executor-memory 6g</span>, while every worker only has <b>2 GB</b>.</p>
+        <p>Result: application stuck in <b>WAITING</b>, <b>0 cores granted</b>, only a repeated warning:</p>
+        <div class="mono">Initial job has not accepted any resources</div>
+        <p class="note">No exception, no crash — it simply never finishes.</p>
+      </div>
+      <div class="card" style="border-color:#ef9a9a;background:#fff5f5">
+        <h3>Why it looks like a deadlock</h3>
+        <p>Nothing in the code is broken. Spark is waiting for a resource that no worker can ever offer.</p>
+        <p><b>Root cause:</b> executor memory (6144 MB) &gt; worker memory (2048 MB).</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>6 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">07</div>
+  <div class="content">
+    <h2>The fix and the verification</h2>
+    <div class="mono"># EXEC_MEM must be &lt;= WORKER_MEM
+EXEC_MEM=1g WORKER_MEM=2g bash run.sh up
+bash run.sh fix
+
+Tasks per worker: {'node1': 4, 'node2': 4, 'node3': 4, 'node4': 4}
+PASS: job finished, 16/16 tasks ran on the workers</div>
+    <p style="margin-top:18px"><span class="badge good">PASS</span> 16/16 tasks ran on the workers, 4 per worker.</p>
+    <p class="note">Evidence: docs/screenshots/break-hang-evidence.png · docs/screenshots/break-fix-pass.png · full write-up in docs/FAILURE_LOG.md — symptom → 3 hypotheses → tests → root cause → fix → verification → AI use.</p>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>7 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">08</div>
+  <div class="content">
+    <h2>Correctness gate</h2>
+    <p><b>bash run.sh test</b> → <b>tests/test_correctness.py</b></p>
+    <ul>
+      <li>split obeys md5(text) % 5, ≈20% test, no train/val/test overlap</li>
+      <li>Spark macro-F1 matches scikit-learn on a hand-checked example</li>
+      <li><b>serial vs Spark macro-F1 on the same test split, tolerance ±0.5 pp</b> — if the gap is larger, the test fails and prints why (different vectorizers/optimizers)</li>
+      <li>both metrics files have the expected schema and ranges</li>
+      <li>saved serial and Spark models load and predict one of the 7 labels</li>
+    </ul>
+    <p class="note">Any failure exits non-zero; artifacts that are not present yet are reported as SKIP.</p>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>8 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">09</div>
+  <div class="content">
+    <h2>Benchmarks (method)</h2>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li>same data, same split, 1 / 2 / 4 workers</li>
+          <li>3 runs per configuration → median wall time</li>
+          <li>speedup = T(1) / T(N) · efficiency = speedup / N</li>
+          <li>fault tolerance: kill <b>node3</b> mid-job, check the answer is still correct and tasks are re-run</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where the numbers live</h3>
+        <p>results/metrics_spark.json</p>
+        <p>benchmarks/ + benchmarks/logs/</p>
+        <p>docs/speedup.png</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>9 / 10</span></div>
+</section>
+
+<section class="slide">
+  <div class="num">10</div>
+  <div class="content">
+    <h2>Demo, limitations, next steps</h2>
+    <div class="two-col">
+      <div>
+        <p><b>Demo:</b> <span class="mono" style="display:inline;padding:2px 6px">bash run.sh up</span> → <span class="mono" style="display:inline;padding:2px 6px">bash run.sh distributed 4 --data data/sanad.csv</span> · web page in app/</p>
+        <p><b>Limitations:</b> all containers on one laptop (network cost is not real); Docker memory limits the job size.</p>
+      </div>
+      <div class="card">
+        <h3>Next</h3>
+        <p>Train on the full corpus on a stronger machine, publish the speedup chart, and keep the correctness gate in CI.</p>
+      </div>
+    </div>
+    <p style="margin-top:40px;font-size:28px;color:#0d47a1"><b>Thank you — questions?</b></p>
+  </div>
+  <div class="footer"><span>Team NFMR</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>

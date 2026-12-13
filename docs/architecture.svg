@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#37474f"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #102027; }
+      .subtitle { font-size: 13px; fill: #546e7a; }
+      .section { font-size: 15px; font-weight: 700; fill: #263238; }
+      .box-label { font-size: 15px; font-weight: 700; fill: #102027; }
+      .small { font-size: 12px; fill: #37474f; }
+      .mono { font-family: Consolas, monospace; font-size: 12px; fill: #1b5e20; }
+      .note { font-size: 11px; fill: #607d8b; }
+      .node { fill: #ffffff; stroke: #37474f; stroke-width: 1.6; rx: 10; }
+      .master { fill: #e3f2fd; stroke: #1565c0; stroke-width: 2; rx: 10; }
+      .worker { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 1.6; rx: 10; }
+      .step { fill: #fff8e1; stroke: #f9a825; stroke-width: 1.6; rx: 8; }
+      .out { fill: #f3e5f5; stroke: #6a1b9a; stroke-width: 1.6; rx: 8; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="780" fill="#fafafa"/>
+
+  <text x="30" y="42" class="title">SCx61 NFMR — Arabic news classification</text>
+  <text x="30" y="64" class="subtitle">1 Spark master + 4 workers in Docker Compose, one shared code and data folder (/app), then a serial ↔ Spark comparison.</text>
+
+  <!-- Host + network -->
+  <rect x="20" y="86" width="960" height="356" rx="14" fill="#ffffff" stroke="#b0bec5" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="36" y="110" class="section">Host machine (Docker Desktop / WSL2)</text>
+
+  <rect x="40" y="124" width="920" height="300" rx="12" fill="#f5f7f8" stroke="#90a4ae" stroke-width="1.4"/>
+  <text x="56" y="147" class="section">Docker network: clusternet (services resolve each other by name)</text>
+
+  <!-- node0 -->
+  <rect x="64" y="172" width="232" height="224" class="master"/>
+  <text x="80" y="198" class="box-label">node0 — Spark master + driver</text>
+  <text x="80" y="222" class="small">spark://node0:7077</text>
+  <text x="80" y="242" class="small">Master UI → host :8080</text>
+  <text x="80" y="262" class="small">sshd → host :2222</text>
+  <text x="80" y="282" class="small">runs spark-submit (client mode)</text>
+  <text x="80" y="302" class="small">schedules tasks on the workers</text>
+  <text x="80" y="330" class="small">resources read from run.sh:</text>
+  <text x="92" y="350" class="mono">--total-executor-cores N</text>
+  <text x="92" y="368" class="mono">EXEC_MEM ≤ WORKER_MEM</text>
+  <text x="80" y="386" class="note">N = 1, 2 or 4 for the benchmarks</text>
+
+  <!-- workers -->
+  <rect x="340" y="172" width="186" height="96" class="worker"/>
+  <text x="352" y="196" class="box-label">node1 — worker</text>
+  <text x="352" y="218" class="small">1 core · WORKER_MEM</text>
+  <text x="352" y="238" class="small">sshd + Spark worker</text>
+
+  <rect x="552" y="172" width="186" height="96" class="worker"/>
+  <text x="564" y="196" class="box-label">node2 — worker</text>
+  <text x="564" y="218" class="small">1 core · WORKER_MEM</text>
+  <text x="564" y="238" class="small">sshd + Spark worker</text>
+
+  <rect x="340" y="288" width="186" height="96" class="worker"/>
+  <text x="352" y="312" class="box-label">node3 — worker</text>
+  <text x="352" y="334" class="small">1 core · WORKER_MEM</text>
+  <text x="352" y="354" class="small">fault-tolerance victim</text>
+
+  <rect x="552" y="288" width="186" height="96" class="worker"/>
+  <text x="564" y="312" class="box-label">node4 — worker</text>
+  <text x="564" y="334" class="small">1 core · WORKER_MEM</text>
+  <text x="564" y="354" class="small">sshd + Spark worker</text>
+
+  <!-- volume -->
+  <rect x="762" y="172" width="178" height="212" rx="10" fill="#ffffff" stroke="#546e7a" stroke-width="1.4"/>
+  <text x="774" y="196" class="box-label">Shared volume</text>
+  <text x="774" y="220" class="mono">./  →  /app</text>
+  <text x="774" y="242" class="small">same files on every node:</text>
+  <text x="774" y="264" class="small">src/, data/, models/,</text>
+  <text x="774" y="284" class="small">results/, tests/, docs/</text>
+  <text x="774" y="314" class="small">Dockerfile builds one image</text>
+  <text x="774" y="334" class="small">(Java 17 + PySpark 3.5.3)</text>
+  <text x="774" y="356" class="note">start-node.sh runs sshd and the</text>
+  <text x="774" y="372" class="note">master/worker process together</text>
+
+  <!-- arrows master -> workers -->
+  <line x1="296" y1="220" x2="338" y2="220" stroke="#37474f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="296" y1="250" x2="338" y2="250" stroke="#37474f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="296" y1="330" x2="338" y2="330" stroke="#37474f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="296" y1="360" x2="338" y2="360" stroke="#37474f" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="300" y="410" class="note">tasks (1 task = 1 core)</text>
+
+  <!-- Pipeline -->
+  <text x="30" y="482" class="section">One pipeline, two engines: the serial baseline (scikit-learn) and the distributed job (Spark MLlib)</text>
+
+  <rect x="40" y="502" width="150" height="86" class="step"/>
+  <text x="52" y="526" class="box-label">data/sanad.csv</text>
+  <text x="52" y="548" class="small">columns: text, label</text>
+  <text x="52" y="568" class="small">7 categories</text>
+  <text x="52" y="584" class="note">gitignored, not in repo</text>
+
+  <rect x="222" y="502" width="160" height="86" class="step"/>
+  <text x="234" y="526" class="box-label">deterministic split</text>
+  <text x="234" y="548" class="mono">md5(text) % 5</text>
+  <text x="234" y="568" class="small">train / validation / test</text>
+  <text x="234" y="584" class="small">same rows in both engines</text>
+
+  <rect x="414" y="502" width="186" height="86" class="step"/>
+  <text x="426" y="526" class="box-label">features</text>
+  <text x="426" y="548" class="small">serial: TF-IDF (1–2 grams)</text>
+  <text x="426" y="568" class="small">Spark: Tokenizer →</text>
+  <text x="426" y="584" class="small">HashingTF (2¹⁸) → IDF</text>
+
+  <rect x="632" y="502" width="170" height="86" class="step"/>
+  <text x="644" y="526" class="box-label">3 classifiers</text>
+  <text x="644" y="548" class="small">Logistic Regression</text>
+  <text x="644" y="568" class="small">Naive Bayes</text>
+  <text x="644" y="584" class="small">Linear SVC (OneVsRest)</text>
+
+  <rect x="834" y="502" width="126" height="86" class="out"/>
+  <text x="846" y="526" class="box-label">outputs</text>
+  <text x="846" y="548" class="mono">metrics_*.json</text>
+  <text x="846" y="568" class="small">models/</text>
+  <text x="846" y="584" class="small">web app</text>
+
+  <line x1="190" y1="545" x2="220" y2="545" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="382" y1="545" x2="412" y2="545" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="600" y1="545" x2="630" y2="545" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="802" y1="545" x2="832" y2="545" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- results comparison -->
+  <rect x="40" y="614" width="920" height="140" rx="10" fill="#ffffff" stroke="#b0bec5" stroke-width="1.4"/>
+  <text x="56" y="638" class="box-label">What we compare</text>
+  <text x="56" y="662" class="small">• macro-F1 and per-class F1 for the three classifiers, plus train macro-F1 and the overfit gap (train − validation).</text>
+  <text x="56" y="684" class="small">• serial baseline vs Spark on exactly the same split, so the difference is the engine, not the data.</text>
+  <text x="56" y="706" class="small">• speedup and efficiency with 1, 2 and 4 workers (median of 3 runs), and fault tolerance when a worker is killed mid-job.</text>
+  <text x="56" y="730" class="note">Correctness gate: tests/test_correctness.py · Failure log: docs/FAILURE_LOG.md · Benchmarks: benchmarks/ and docs/speedup.png</text>
+</svg>
