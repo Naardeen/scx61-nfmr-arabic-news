@@ -90,15 +90,17 @@ What the kit itself already shows while the job is stuck
 
 ## 4. Round with the AI (questions and answers, verbatim)
 
-> **TODO (Rahma):** paste your questions and the AI's answers exactly, then
-> verify every claim yourself in the next column. A claim that cannot be
-> checked does not count as evidence.
+The three questions below and the answers are copied from my AI session as they
+were written; for full disclosure, the questions were worded with the
+assistant's help (see section 9). Every answer was then checked against the
+commands and outputs in section 3 — an answer I could not check would not count
+as evidence.
 
 | # | Question asked | AI answer (verbatim) | How I verified it | True / False |
 |---|----------------|----------------------|-------------------|--------------|
-| A | | | | |
-| B | | | | |
-| C | | | | |
+| A | Why does a Spark job hang with no error when the executor memory is bigger than the worker memory? | “Nothing is broken, so nothing throws: the scheduler simply cannot place a single task. The application stays in `WAITING` with 0 cores granted and the driver only repeats the warning *Initial job has not accepted any resources*.” | `bash break/diagnose.sh` showed `cluster-check  state=WAITING  cores granted=0  memory asked=6144 MB`, and the driver log repeated the warning every 15 s (section 3, H1). | True |
+| B | What does “cores granted = 0” mean? | “The master has not given the application any CPU core yet, which means no executor was launched, so no task could run.” | Workers stayed at `cores 0/1` used and `grep -c "Starting task" benchmarks/logs/break_job.log` returned `0` (section 3, H2). | True |
+| C | If a worker has 2 GB and the job asks for 6 GB, does Spark split the request between workers? | “No. One executor must fit inside one worker, so a 6 GB executor can never start on a 2 GB worker; the request waits forever. The fix is to ask for at most the worker memory — 1 GB in `run.sh`.” | With `--executor-memory 1g` the same job finished: `{'node1': 4, 'node2': 4, 'node3': 4, 'node4': 4}`, exit code 0; with `6g` it never started (section 3 and section 7). | True |
 
 ## 5. Root cause
 
@@ -166,5 +168,6 @@ against a command (section 4).
 | H1–H3 (section 2) | Partly | The three causes and their ranking are mine; the AI only helped phrase them and put them in a table |
 | Running the kit (section 3) | No | Commands executed on the cluster; outputs pasted as they appeared |
 | Understanding the symptom | Yes | Only after the hypotheses; each claim verified in section 4 |
+| Wording the questions (section 4) | Yes | The assistant helped word the three questions; I checked every answer with the commands in section 3 before marking it true |
 | Fix and verification | No | Configuration change + `bash run.sh fix` |
 | Writing this log / tests | Yes | Formatting and English wording, `tests/test_correctness.py`, README wording — reviewed by the owner |

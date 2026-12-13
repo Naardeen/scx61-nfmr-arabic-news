@@ -112,7 +112,7 @@ bash run.sh test
 It checks the shared split (same md5 rule as the serial baseline, about 20% test, no train/validation/test overlap), the Spark macro-F1 implementation against scikit-learn, the schema of both metrics files, and that the saved serial and Spark models load and predict one of the seven categories. Checks that need an artifact which is not present yet are reported as `SKIP`, and any failed check makes the command exit non-zero.
 
 ## What broke and how we fixed it
-Full write-up: docs/FAILURE_LOG.md (TODO, Rahma). Evidence and our debugging notes: [break/debugging.md](break/debugging.md).
+Full write-up: [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md). Evidence and our debugging notes: [break/debugging.md](break/debugging.md).
 
 **Break (adapted from the Week 2 MPI Break Kit to Spark).** `bash run.sh break` submits the same job with `--executor-memory 6g` while each worker only has 2 GB. The cluster looks perfect (5 containers healthy, 4 workers ALIVE) but the job never finishes and prints no error, only a repeated warning "Initial job has not accepted any resources". The Spark master shows the application stuck in `WAITING` with 0 cores granted and 6144 MB asked per executor.
 
