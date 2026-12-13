@@ -15,11 +15,11 @@ case "$1" in
   workers)  x python3 -c "import json,urllib.request as u;d=json.load(u.urlopen('http://localhost:8080/json'));print(len([w for w in d['workers'] if w['state']=='ALIVE']),'workers ALIVE')" ;;
   check)    x spark-submit --master $MASTER $SPARK_MEM --total-executor-cores 4 /app/benchmarks/cluster_check.py ;;
   ssh-test) x ssh node1 hostname ;;
-  serial)   shift; x python /app/src/serial/train.py "$@" ;;
+  serial)   shift; x bash -c 'cd /app && PYTHONPATH=/app python src/serial/train.py "$@"' _ "$@" ;;
   distributed) N="${2:?usage: bash run.sh distributed N [train.py args]}"; shift 2
             x spark-submit --master $MASTER $SPARK_MEM --total-executor-cores "$N" /app/src/distributed/train.py "$@" ;;
   bench)    shift; bash benchmarks/run_benchmarks.sh "$@" ;;
-  test)     x python /app/tests/test_correctness.py ;;
+  test)     x bash -c 'cd /app && PYTHONPATH=/app python tests/test_correctness.py' ;;
   fault)    bash benchmarks/fault_tolerance.sh ;;
   break)    bash break/break_spark.sh ;;
   fix)      bash break/verify_fix.sh ;;
