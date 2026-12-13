@@ -1,9 +1,14 @@
 data/*.csv
 !data/sample/*.csv
-models/*
-!models/.gitkeep
 results/*
 !results/.gitkeep
 __pycache__/
 *.pyc
 .env
+.venv/
+.venv/
+data/raw/
+!results/metrics_serial.json
+
+# Spark models are rebuilt by training (can be tens of MB); the small serial model in models/serial/ IS tracked
+models/spark/
