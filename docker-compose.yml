@@ -1,13 +1,13 @@
-# SCx61 NFMR cluster: Week 1 base (3 nodes) extended to 5: node0 = Spark master, node1..node4 = workers.
+
 name: scx61-nfmr
 
 x-node: &node
   image: scx61-nfmr-node
   pull_policy: never
   networks:
-    - clusternet            # user-defined bridge: containers reach each other BY NAME
+    - clusternet
   volumes:
-    - ".:/app"              # same project path on every node (executors read the same data path)
+    - ".:/app"
   environment: &env
     SPARK_MASTER_URL: spark://node0:7077
     WORKER_CORES: "1"
@@ -30,11 +30,10 @@ services:
       <<: *env
       SPARK_ROLE: master
     ports:
-      - "8080:8080"         # Spark Master UI
+      - "8081:8080"
       - "2222:22"
     healthcheck:
       <<: *hc
-      # real SSH handshake (Week 1 hint) AND the Spark master UI answers
       test: ["CMD-SHELL", "ssh-keyscan -t ed25519 -T 2 localhost 2>/dev/null | grep -q ssh-ed25519 && python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8080',timeout=2)\""]
 
   node1: &worker
@@ -49,7 +48,7 @@ services:
       test: ["CMD-SHELL", "ssh-keyscan -t ed25519 -T 2 localhost 2>/dev/null | grep -q ssh-ed25519"]
     depends_on:
       node0:
-        condition: service_healthy   # wait until HEALTHY, not just started
+        condition: service_healthy
 
   node2:
     <<: *worker
