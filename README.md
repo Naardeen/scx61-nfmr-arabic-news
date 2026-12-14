@@ -15,16 +15,17 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026. Team NFMR.
 TODO
 
 ## The problem
-Arabic has many spelling variants for the same word. Examples: the letter alef is written as أ, إ, آ or ا; the endings ة and ه are often swapped; ى and ي are mixed; diacritics (tashkeel) and the stretching character tatweel (ـ) are optional. A classifier that treats each variant as a different word splits its evidence and learns less.
+Arabic has many spelling variants for the same word. Examples: the letter alef is written as أ, إ, آ or ا; the endings ة and ه are often swapped; ى and ي are mixed; diacritics (tashkeel) and the stretching character tatweel (ـ) are optional. A classifier that treats each variant as a different word splits its evidence and learns less. We keep the raw text in both pipelines, so the F1 we report is what the engines achieve on those strings; the comparison isolates the engine.
 
 **Task.** Classify Arabic news articles into 7 categories: Culture, Finance, Medical, Politics, Religion, Sports, Tech. Dataset: SANAD (Einea, Elnagar & Al-Debsi, 2019).
 
 **Approach.**
 1. A Spark MLlib pipeline: tokenizer, TF-IDF features, then a classifier.
-2. Arabic normalization before tokenizing: remove diacritics and tatweel, unify the alef forms to ا, ة to ه, ى to ي.
-3. Compare three classifiers: Logistic Regression, Naive Bayes and Linear SVC (OneVsRest in Spark, because Spark's LinearSVC is binary only), each with and without normalization.
-4. Report F1 per category before and after normalization, and the best model.
-5. Run it on a Spark cluster with 4 workers, measure speedup with 1, 2 and 4 workers, and compare it with a serial baseline.
+2. Compare three classifiers: Logistic Regression, Naive Bayes and Linear SVC (OneVsRest in Spark, because Spark's LinearSVC is binary only).
+3. Report macro-F1 and F1 per category, and pick the best model.
+4. Run it on a Spark cluster with 4 workers, measure speedup with 1, 2 and 4 workers, and compare it with a serial baseline.
+
+The raw text is used as-is in both pipelines: no normalization step, so each engine sees exactly the same strings and the comparison isolates the engine.
 
 **Honest evaluation.** The data is split into train, validation and test sets with a deterministic split (md5 of the text), so the serial and the Spark versions use exactly the same split. We compare train and test F1 to show the models do not overfit.
 
@@ -45,7 +46,9 @@ Five containers built from the same Week 1 course image (sshd, shared key, Debia
 
 The number of workers used by a job is set from outside with `spark-submit --total-executor-cores N` (each worker has 1 core), so the code never hard-codes it. The Week 1 SSH setup still works: `bash run.sh ssh-test` runs `ssh node1 hostname` from node0.
 
-TODO: docs/architecture.png (diagram)
+![Architecture](docs/architecture.png)
+
+The same source folder is mounted at `/app` in all five containers. `node0` runs the Spark master and the driver (`spark-submit`); `node1..node4` each expose one core. `run.sh` decides how many cores a job may use, so the code never hard-codes the cluster size. The serial baseline and the Spark job read the same `data/sanad.csv` and apply the same md5 split, so the comparison is fair.
 
 ## Quick start
 Requirements: Docker Desktop and Git Bash (or any bash). Run everything from the repo root.
@@ -68,16 +71,48 @@ Memory: Docker Desktop (WSL2) limits the total memory of all containers. If jobs
 
 Other commands (available once the data, serial and Spark code are merged): `bash run.sh serial`, `bash run.sh distributed N`, `bash run.sh bench`, `bash run.sh test`.
 
-TODO: data download steps (Farah) and training steps (Mahmoud).
+### Data
+
+SANAD is not in the repository (it is ~180 MB and licensed CC BY 4.0). Two ways to get `data/sanad.csv`, which must have the columns `text,label`:
+
+- **Full corpus (the numbers in this README).** Download the text files from [Mendeley Data](https://data.mendeley.com/datasets/57zpx667y9/2), unpack them under `data/raw/<Category>/`, then run:
+
+  ```bash
+  python data/convert.py     # text files -> data/sanad_original.csv
+  python data/clean.py       # removes duplicates and conflicting labels -> data/sanad.csv (194,299 rows)
+  ```
+
+- **Quick sample (45,500 rows).** `python data/download.py` downloads `Mouwiya/SANAD` from HuggingFace and writes `data/sanad.csv`. It is faster but smaller than the corpus used for `results/metrics_serial.json`, so the numbers will differ.
+
+### Training
+
+```bash
+bash run.sh up                 # first build is slow: PySpark download
+bash run.sh workers            # 4 workers ALIVE
+bash run.sh serial             # -> results/metrics_serial.json + models/serial/
+bash run.sh distributed 4 --data data/sanad.csv --out models/spark
+                               # -> results/metrics_spark.json + models/spark/
+```
+
+Both the Spark job and the serial baseline train on the raw text, so the comparison is like-for-like.
+
+Presentation: [docs/slides.pdf](docs/slides.pdf) (10 slides).
 
 ## Results
 TODO
 
 ## Correctness
-TODO
+
+`tests/test_correctness.py` is a gate that runs without a cluster (it only needs the shared code and a local Spark session):
+
+```bash
+bash run.sh test
+```
+
+It checks the shared split (same md5 rule as the serial baseline, about 20% test, no train/validation/test overlap), the Spark macro-F1 implementation against scikit-learn, the schema of both metrics files, and that the saved serial and Spark models load and predict one of the seven categories. Checks that need an artifact which is not present yet are reported as `SKIP`, and any failed check makes the command exit non-zero.
 
 ## What broke and how we fixed it
-Full write-up: docs/FAILURE_LOG.md (TODO, Rahma). Evidence and our debugging notes: [break/debugging.md](break/debugging.md).
+Full write-up: [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md). Evidence and our debugging notes: [break/debugging.md](break/debugging.md).
 
 **Break (adapted from the Week 2 MPI Break Kit to Spark).** `bash run.sh break` submits the same job with `--executor-memory 6g` while each worker only has 2 GB. The cluster looks perfect (5 containers healthy, 4 workers ALIVE) but the job never finishes and prints no error, only a repeated warning "Initial job has not accepted any resources". The Spark master shows the application stuck in `WAITING` with 0 cores granted and 6144 MB asked per executor.
 
