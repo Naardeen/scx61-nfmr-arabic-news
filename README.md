@@ -25,7 +25,7 @@ Arabic has many spelling variants for the same word. Examples: the letter alef i
 3. Report macro-F1 and F1 per category, and pick the best model.
 4. Run it on a Spark cluster with 4 workers, measure speedup with 1, 2 and 4 workers, and compare it with a serial baseline.
 
-The raw text is used as-is in both pipelines: no normalization step, so each engine sees exactly the same strings and the comparison isolates the engine.
+Arabic normalization is applied in both pipelines (serial and Spark), so the two engines see the same text. We also trained Spark without normalization to measure its effect: it changes the test macro-F1 by only about 0.001 to 0.002 (LinearSVC: 0.9405 without, 0.9425 with).
 
 **Honest evaluation.** The data is split into train, validation and test sets with a deterministic split (md5 of the text), so the serial and the Spark versions use exactly the same split. We compare train and test F1 to show the models do not overfit.
 
