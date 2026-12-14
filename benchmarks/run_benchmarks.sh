@@ -1,14 +1,26 @@
 #!/usr/bin/env bash
-# 1, 2, 4 workers x 3 runs. Extra args go to src/distributed/train.py, e.g.:
-#   bash benchmarks/run_benchmarks.sh --data data/sanad_full.csv
-# Writes benchmarks/results.csv (raw timings) and logs to benchmarks/logs/.
+# Benchmarks: WORKER_COUNTS (default "1 2 4") x RUNS (default 3). Extra args go to src/distributed/train.py.
+# The data path must be the path INSIDE the container (/app/...), e.g.:
+#   bash run.sh bench --data /app/data/sanad.csv --normalize
+# Knobs:  RUNS=2   WORKER_COUNTS="1 4"   WARMUP=0 (skip the warm-up run)
+# "1" must stay in WORKER_COUNTS (speedup is measured against it).
+# Writes benchmarks/results.csv (raw timings) and logs to benchmarks/logs/, then runs analyze.py.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p benchmarks/logs
 OUT=benchmarks/results.csv
+RUNS=${RUNS:-3}
+WORKER_COUNTS=${WORKER_COUNTS:-"1 2 4"}
+WARMUP=${WARMUP:-1}
+
+if [ "$WARMUP" = "1" ]; then
+  echo "warm-up run (4 workers, not recorded)..."
+  bash run.sh distributed 4 "$@" > benchmarks/logs/warmup.log 2>&1 || { echo "FAILED: warm-up (see benchmarks/logs/warmup.log)"; exit 1; }
+fi
+
 echo "workers,run,wall_s,train_s,time_s" > "$OUT"
-for N in 1 2 4; do
-  for R in 1 2 3; do
+for N in $WORKER_COUNTS; do
+  for R in $(seq 1 "$RUNS"); do
     start=$(date +%s%N)
     bash run.sh distributed "$N" "$@" > "benchmarks/logs/w${N}_run${R}.log" 2>&1
     rc=$?
