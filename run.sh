@@ -23,6 +23,7 @@ case "$1" in
   fault)    bash benchmarks/fault_tolerance.sh ;;
   break)    bash break/break_spark.sh ;;
   fix)      bash break/verify_fix.sh ;;
+  app)      x bash -c 'cd /app && pip install -q -r app/requirements.txt && PYTHONPATH=/app streamlit run app/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true' ;;
   down)     docker compose down ;;
-  *)        echo "usage: bash run.sh up|status|workers|check|ssh-test|serial|distributed N|bench|test|fault|break|fix|down"; exit 1 ;;
+  *)        echo "usage: bash run.sh up|status|workers|check|ssh-test|serial|distributed N|bench|test|fault|break|fix|app|down"; exit 1 ;;
 esac

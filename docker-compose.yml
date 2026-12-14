@@ -31,6 +31,7 @@ services:
       SPARK_ROLE: master
     ports:
       - "8080:8080"         # Spark Master UI
+      - "8501:8501"         # Streamlit web app
       - "2222:22"
     healthcheck:
       <<: *hc
