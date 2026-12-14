@@ -99,7 +99,22 @@ Both the Spark job and the serial baseline train on the raw text, so the compari
 Presentation: [docs/slides.pdf](docs/slides.pdf) (10 slides).
 
 ## Results
-TODO
+
+Full SANAD corpus (**194,299** articles after cleaning, same deterministic md5 split).
+
+| Model | Serial macro-F1 (100k TF-IDF features) | Spark macro-F1, raw text (16k HashingTF features, 4 workers) |
+|---|---:|---:|
+| Logistic Regression | 0.9544 | 0.9295 |
+| Naive Bayes | 0.9296 | 0.9083 |
+| Linear SVC | 0.9581 | 0.9405 |
+
+Both engines rank the models in the same order: **Linear SVC > Logistic Regression > Naive Bayes**.
+
+Notes:
+- The Spark numbers above are the **raw (no-normalization)** run, which matches the project pipeline (the text is used as-is). Command: `bash run.sh distributed 4 --data data/sanad.csv --num-features 16384` (450.7 s).
+- Mahmoud also ran a comparison with normalization enabled (`--normalize`): LR 0.9303, NB 0.9090, SVC 0.9425 (644.5 s) — close to raw, but slower.
+- Spark used **16,384** features while the serial baseline used **100,000** because of cluster memory limits; this feature-budget difference is the main reason the Spark F1 is below the serial baseline (not a bug in the split or the labels).
+- Speedup measurements (1 / 2 / 4 workers) are still pending.
 
 ## Correctness
 
