@@ -72,7 +72,7 @@
           <li>optional diacritics (tashkeel) and tatweel <span class="accent">ـ</span></li>
         </ul>
         <p>A classifier that treats every variant as a different word splits its evidence and learns less.</p>
-        <p class="note">Both pipelines keep the raw text: no normalization step.</p>
+        <p class="note">Both pipelines normalize the text first (strip diacritics and tatweel, unify alef forms, ة→ه, ى→ي).</p>
       </div>
       <div class="card">
         <h3>Task</h3>
@@ -115,7 +115,7 @@
     <h2>One pipeline, two engines</h2>
     <table>
       <tr><th></th><th>Serial baseline</th><th>Spark job</th></tr>
-      <tr><td>Features</td><td>TF-IDF, 1–2 grams, 100k</td><td>Tokenizer → HashingTF (2¹⁸) → IDF</td></tr>
+      <tr><td>Features</td><td>TF-IDF, 1–2 grams, 100k</td><td>Tokenizer → HashingTF (16,384 in our run) → IDF</td></tr>
       <tr><td>Models</td><td>LogReg · MultinomialNB · LinearSVC</td><td>The same three (SVC via OneVsRest)</td></tr>
       <tr><td>Metrics</td><td colspan="2">macro-F1 · per-class F1 · train macro-F1 · overfit gap (train − validation)</td></tr>
       <tr><td>Outputs</td><td>results/metrics_serial.json</td><td>results/metrics_spark.json + models/spark/</td></tr>
@@ -170,7 +170,7 @@ PASS: job finished, 16/16 tasks ran on the workers</div>
     <ul>
       <li>split obeys md5(text) % 5, ≈20% test, no train/val/test overlap</li>
       <li>Spark macro-F1 matches scikit-learn on a hand-checked example</li>
-      <li><b>serial vs Spark macro-F1 on the same test split, tolerance ±0.5 pp</b> — if the gap is larger, the test fails and prints why (different vectorizers/optimizers)</li>
+      <li><b>serial vs Spark macro-F1 on the same test split, tolerance 3 pp, and the same model ranking</b> — a larger gap fails the test (the real gap is 1.6–2.4 pp: different vectorizers)</li>
       <li>both metrics files have the expected schema and ranges</li>
       <li>saved serial and Spark models load and predict one of the 7 labels</li>
     </ul>
@@ -182,21 +182,19 @@ PASS: job finished, 16/16 tasks ran on the workers</div>
 <section class="slide">
   <div class="num">09</div>
   <div class="content">
-    <h2>Benchmarks (method)</h2>
+    <h2>Results — test macro-F1</h2>
     <div class="two-col">
       <div>
-        <ul>
-          <li>same data, same split, 1 / 2 / 4 workers</li>
-          <li>3 runs per configuration → median wall time</li>
-          <li>speedup = T(1) / T(N) · efficiency = speedup / N</li>
-          <li>fault tolerance: kill <b>node3</b> mid-job, check the answer is still correct and tasks are re-run</li>
+        <table><tr><th>Model</th><th>Serial</th><th>Spark</th></tr><tr><td>Logistic Regression</td><td>0.9539</td><td>0.9303</td></tr><tr><td>Naive Bayes</td><td>0.9297</td><td>0.9090</td></tr><tr><td><b>LinearSVC</b> (best)</td><td>0.9588</td><td>0.9425</td></tr></table>
+        <ul style="margin-top:18px">
+          <li>Same ranking in both engines: LinearSVC &gt; LogReg &gt; Naive Bayes</li>
+          <li>Spark is 1.6–2.4 pp lower; likely cause: 16,384 vs 100,000 features <span class="note">(not tested)</span></li>
+          <li class="warn" style="font-weight:400">Spark LogReg overfits: train 0.9999 vs validation 0.9252</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Where the numbers live</h3>
-        <p>results/metrics_spark.json</p>
-        <p>benchmarks/ + benchmarks/logs/</p>
-        <p>docs/speedup.png</p>
+        <h3>LinearSVC F1 per category</h3>
+        <table style="font-size:19px"><tr><th>Category</th><th>Serial</th><th>Spark</th></tr><tr><td>Culture</td><td>0.9511</td><td>0.9284</td></tr><tr><td>Finance</td><td>0.9547</td><td>0.9402</td></tr><tr><td>Medical</td><td>0.9701</td><td>0.9560</td></tr><tr><td>Politics</td><td>0.9286</td><td>0.9106</td></tr><tr><td>Religion</td><td>0.9630</td><td>0.9416</td></tr><tr><td>Sports</td><td>0.9936</td><td>0.9890</td></tr><tr><td>Tech</td><td>0.9503</td><td>0.9315</td></tr></table>
       </div>
     </div>
   </div>
@@ -206,18 +204,23 @@ PASS: job finished, 16/16 tasks ran on the workers</div>
 <section class="slide">
   <div class="num">10</div>
   <div class="content">
-    <h2>Demo, limitations, next steps</h2>
+    <h2>Benchmarks and limitations</h2>
     <div class="two-col">
       <div>
-        <p><b>Demo:</b> <span class="mono" style="display:inline;padding:2px 6px">bash run.sh up</span> → <span class="mono" style="display:inline;padding:2px 6px">bash run.sh distributed 4 --data data/sanad.csv</span> · web page in app/</p>
-        <p><b>Limitations:</b> all containers on one laptop (network cost is not real); Docker memory limits the job size.</p>
+        <table><tr><th>Workers</th><th>Median (s)</th><th>Speedup</th></tr>
+          <tr><td>1</td><td>157.9</td><td>1.00</td></tr>
+          <tr><td>2</td><td>167.3</td><td>0.94</td></tr>
+          <tr><td>4</td><td>234.1</td><td class="warn">0.67</td></tr></table>
+        <p class="note">3 runs each · 15% sample · measured on Mahmoud's laptop (hardware not recorded). No speedup: more workers was slower. Hypotheses, not tested: the 5 containers share one machine's CPU; the CSV is read by a single task.</p>
       </div>
       <div class="card">
-        <h3>Next</h3>
-        <p>Train on the full corpus on a stronger machine, publish the speedup chart, and keep the correctness gate in CI.</p>
+        <h3>Also measured</h3>
+        <p><b>Fault tolerance:</b> kill node3 mid-job → answer still correct (PASS), 112.5 s → 201.3 s.</p>
+        <p><b>Web app</b> (serial + Spark, side by side): 113,672 texts in 33.5 s serial vs 48.5 s Spark; accuracy of the page not measured.</p>
+        <p><b>Limits:</b> one laptop, so no real network cost; first laptop (2.7 GB Docker) could not run Spark.</p>
       </div>
     </div>
-    <p style="margin-top:40px;font-size:28px;color:#0d47a1"><b>Thank you — questions?</b></p>
+    <p style="margin-top:26px;font-size:28px;color:#0d47a1"><b>Thank you — questions?</b></p>
   </div>
   <div class="footer"><span>Team NFMR</span><span>10 / 10</span></div>
 </section>
