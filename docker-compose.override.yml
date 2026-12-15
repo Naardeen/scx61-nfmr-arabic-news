@@ -1,0 +1,4 @@
+services:
+  node0:
+    ports:
+      - "8501:8501"
