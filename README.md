@@ -12,7 +12,8 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026. Team NFMR.
 | Rahma | Rahma-101 |
 
 ## Demo
-Demo video (3-5 min): link added here before submission.
+Demo video (3 min):
+[Watch the demo video (3 min)](docs/demo.mp4)
 
 Web page: type or upload Arabic news text and see the category from the serial model and from the distributed (Spark) model, with the time of each. See [Web app](#web-app).
 
