@@ -140,19 +140,39 @@ Notes:
 - Spark command: `bash run.sh distributed 4 --data data/sanad.csv --normalize --num-features 16384` (644.5 s for the three models; the run without `--normalize` took 450.7 s). These runs were made by Mahmoud.
 - Normalization changes the Spark test macro-F1 by only about 0.001 to 0.002.
 - Spark used **16,384** features while the serial baseline used **100,000**, because of cluster memory limits. This difference is the most likely reason why Spark is about 0.016 to 0.024 below the serial baseline; we did not run Spark with 100,000 features to confirm it.
-- Speedup measurements (1 / 2 / 4 workers): see "Benchmarks" below.
+- Speedup measurements (1 / 2 / 4 workers): see "Benchmarks" below. Spark was slower with more workers on our one-machine setup.
 
 ## Benchmarks
 
-`bash run.sh bench --data data/sanad.csv --normalize --num-features 16384` runs the Spark job with 1, 2 and 4 workers, 3 runs each (plus one warm-up run), and writes `benchmarks/results.csv`, `benchmarks/summary.csv` (median time, speedup, efficiency) and `docs/speedup.png`. `RUNS`, `WORKER_COUNTS` and `WARMUP` environment variables change the number of runs and workers.
+`bash run.sh bench --data data/sanad.csv --normalize --num-features 16384` runs the Spark job with 1, 2 and 4 workers, 3 runs each (plus one warm-up run), and writes `benchmarks/results.csv`, `benchmarks/summary.csv` (median time, speedup, efficiency) and `docs/speedup.png`. `RUNS`, `WORKER_COUNTS` and `WARMUP` environment variables change the number of runs and workers. The logs of every run are in `benchmarks/logs/`.
 
-Status: the real measurements are still pending. The laptop that hosts our cluster gives Docker only about 2.7 GB for all five containers; Spark jobs on it failed with `Cannot allocate memory` and Docker itself stopped answering, so the official 1 / 2 / 4 worker runs have to be made on a machine with more memory. The table and the speedup chart will be added here, together with the machine that produced them.
+**How the numbers were produced.** They were measured by Mahmoud on his own laptop (Docker running on WSL2, according to the Spark logs), not on the first laptop, because that one gives Docker only about 2.7 GB and the Spark job failed there with `Cannot allocate memory`. The job trained the three models on a **15% sample** of the cleaned SANAD data with `--normalize --num-features 16384`. The CPU model, number of cores and RAM of that laptop were not recorded.
+
+| Workers | Run 1 (s) | Run 2 (s) | Run 3 (s) | Median (s) | Speedup | Efficiency |
+|---|---|---|---|---|---|---|
+| 1 | 149.8 | 173.3 | 157.9 | 157.9 | 1.0 | 1.0 |
+| 2 | 167.3 | 200.5 | 167.0 | 167.3 | 0.94 | 0.47 |
+| 4 | 245.2 | 234.1 | 230.0 | 234.1 | 0.67 | 0.17 |
+
+Speedup = median time with 1 worker / median time with N workers. Efficiency = speedup / N.
+
+![Speedup chart](docs/speedup.png)
+
+**What the numbers say.** Adding workers made the job slower, not faster: with 4 workers the median time is 234.1 s against 157.9 s with 1 worker (speedup 0.67). We did not get a speedup on this setup. We did not run experiments to find the exact cause, so the following are hypotheses, not findings:
+
+- All five containers run on one laptop, so the "workers" share the same CPU cores and memory; more workers add coordination cost without adding real hardware.
+- `train.py` reads the CSV with `multiLine=True`, which makes the file non-splittable: one task parses the whole file, so that stage does not scale with the number of workers.
+- A 15% sample is small, so the fixed cost of scheduling tasks and shuffling data is large compared with the training work.
+
+A real speedup would need separate machines (or a machine with many free cores) and a splittable input format. The fault-tolerance extension (below) and the correctness tests do not depend on these timings.
 
 ## Web app
 
-`app/app.py` is a Streamlit page: paste one Arabic article, or upload a `.txt` file with one article per line, and it shows the category predicted by the serial model and by the distributed (Spark) model, side by side, with the time each one took. Both models receive the same normalized text.
+`app/app.py` is a Streamlit page: paste one Arabic article, or upload a `.txt` file with one article per line, and it shows the category predicted by the serial model and by the distributed (Spark) model, side by side, with the time each one took. The Spark column normalizes the text first because the Spark model was trained with `--normalize` (the serial vectorizer normalizes by itself).
 
-Start it with `bash run.sh app` and open http://localhost:8501. The serial model is committed (`models/serial/`); the Spark model is produced by the training command above and is not committed (`models/spark/`), so train it first or copy it from a teammate.
+Start it with `bash run.sh app` and open http://localhost:8501. The serial model is committed (`models/serial/`); the Spark model (`models/spark/linear_svc` and `models/spark/labels.json`) is not committed, so train it first or copy it from a teammate. The first Spark request is slow because the Spark session and the model have to be loaded; the next ones are faster.
+
+**What was tested.** Mahmoud ran the page on the 4-worker cluster. With a file of 113,672 texts (one per line), the serial model classified all of them in 33.5 s and the Spark model in 48.5 s (screenshot: `docs/screenshots/app-file.png`; one text: `docs/screenshots/app-one-text.png`). Spark is slower here for the same reason as in the benchmarks: the "cluster" is five containers on one machine and Spark pays a fixed cost to start a job. The two models do not always agree: on a small 3-line test, Spark labelled a culture sentence as Politics while the serial model was right. We did not measure the web app's accuracy on labelled data, so these runs show that the page works, not how accurate it is.
 
 ## Correctness
 
@@ -192,7 +212,9 @@ Caution: these times were measured on a laptop where Docker has only about 2.7 G
 
 ## Limitations and next steps
 - The cluster runs on one machine (5 containers), so it shows the distributed design but not real network cost.
-- Docker memory on a laptop is limited: on a 2.7 GB setup Spark training failed (see "Benchmarks"). The official 1 / 2 / 4 worker measurements need a machine with more memory, and we state which machine produced them.
+- Docker memory on a laptop is limited: on the first laptop (2.7 GB for Docker) Spark training failed (see "Benchmarks"). The benchmark was therefore run by Mahmoud on another laptop, on a 15% sample, and its hardware was not recorded.
+- No speedup: with 4 workers the job was slower than with 1 (speedup 0.67). A real speedup needs separate machines and a splittable input format; we did not test this.
+- The web app was run on the cluster by Mahmoud; we did not measure its accuracy on labelled data.
 - The Spark model uses 16,384 hashed features against 100,000 TF-IDF features in the serial baseline (memory budget), which most likely costs about 0.016 to 0.024 macro-F1.
 - Spark Logistic Regression overfits (train 0.9999, validation 0.9252); the recommended model is Linear SVC.
 
