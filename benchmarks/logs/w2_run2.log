@@ -1,0 +1,69 @@
+26/12/14 22:36:52 INFO SparkContext: Running Spark version 3.5.3
+26/12/14 22:36:52 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/14 22:36:52 INFO SparkContext: Java version 17.0.21.1
+26/12/14 22:36:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/14 22:36:52 INFO ResourceUtils: ==============================================================
+26/12/14 22:36:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/14 22:36:52 INFO ResourceUtils: ==============================================================
+26/12/14 22:36:52 INFO SparkContext: Submitted application: nfmr-arabic-news-spark
+26/12/14 22:36:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/14 22:36:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/14 22:36:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/14 22:36:52 INFO SecurityManager: Changing view acls to: root
+26/12/14 22:36:52 INFO SecurityManager: Changing modify acls to: root
+26/12/14 22:36:52 INFO SecurityManager: Changing view acls groups to: 
+26/12/14 22:36:52 INFO SecurityManager: Changing modify acls groups to: 
+26/12/14 22:36:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/14 22:36:52 INFO Utils: Successfully started service 'sparkDriver' on port 43157.
+26/12/14 22:36:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/14 22:36:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/14 22:36:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/14 22:36:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/14 22:36:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/14 22:36:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-3716220d-5319-4d1b-a33b-e003c92e9d32
+26/12/14 22:36:52 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/14 22:36:53 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/14 22:36:53 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/14 22:36:53 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/14 22:36:53 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://node0:7077...
+26/12/14 22:36:53 INFO TransportClientFactory: Successfully created connection to node0/172.19.0.2:7077 after 29 ms (0 ms spent in bootstraps)
+26/12/14 22:36:53 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261214223653-0005
+26/12/14 22:36:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214223653-0005/0 on worker-20261214222212-node3-46189 (node3:46189) with 1 core(s)
+26/12/14 22:36:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214223653-0005/0 on hostPort node3:46189 with 1 core(s), 1024.0 MiB RAM
+26/12/14 22:36:53 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261214223653-0005/1 on worker-20261214222214-node2-38669 (node2:38669) with 1 core(s)
+26/12/14 22:36:53 INFO StandaloneSchedulerBackend: Granted executor ID app-20261214223653-0005/1 on hostPort node2:38669 with 1 core(s), 1024.0 MiB RAM
+26/12/14 22:36:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36823.
+26/12/14 22:36:53 INFO NettyBlockTransferService: Server created on node0 0.0.0.0:36823
+26/12/14 22:36:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/14 22:36:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, node0, 36823, None)
+26/12/14 22:36:53 INFO BlockManagerMasterEndpoint: Registering block manager node0:36823 with 434.4 MiB RAM, BlockManagerId(driver, node0, 36823, None)
+26/12/14 22:36:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, node0, 36823, None)
+26/12/14 22:36:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, node0, 36823, None)
+26/12/14 22:36:53 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214223653-0005/0 is now RUNNING
+26/12/14 22:36:53 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261214223653-0005/1 is now RUNNING
+26/12/14 22:36:54 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/12/14 22:37:56 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/12/14 22:37:56 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+26/12/14 22:38:05 WARN DAGScheduler: Broadcasting large task binary with size 1238.2 KiB
+26/12/14 22:38:06 WARN DAGScheduler: Broadcasting large task binary with size 1234.9 KiB
+26/12/14 22:38:06 WARN DAGScheduler: Broadcasting large task binary with size 1238.3 KiB
+26/12/14 22:38:06 WARN DAGScheduler: Broadcasting large task binary with size 1235.0 KiB
+26/12/14 22:38:07 WARN DAGScheduler: Broadcasting large task binary with size 1238.3 KiB
+26/12/14 22:38:07 WARN DAGScheduler: Broadcasting large task binary with size 1234.9 KiB
+[logistic_regression] test macro_f1=0.9146 train macro_f1=1.0000 fit=10.0s
+26/12/14 22:38:18 WARN DAGScheduler: Broadcasting large task binary with size 1233.7 KiB
+26/12/14 22:38:19 WARN DAGScheduler: Broadcasting large task binary with size 1230.4 KiB
+26/12/14 22:38:19 WARN DAGScheduler: Broadcasting large task binary with size 1233.8 KiB
+26/12/14 22:38:19 WARN DAGScheduler: Broadcasting large task binary with size 1230.5 KiB
+26/12/14 22:38:19 WARN DAGScheduler: Broadcasting large task binary with size 1233.8 KiB
+26/12/14 22:38:19 WARN DAGScheduler: Broadcasting large task binary with size 1230.5 KiB
+[naive_bayes] test macro_f1=0.9102 train macro_f1=0.9377 fit=2.6s
+26/12/14 22:39:18 WARN DAGScheduler: Broadcasting large task binary with size 1308.6 KiB
+26/12/14 22:39:36 WARN DAGScheduler: Broadcasting large task binary with size 1273.2 KiB
+26/12/14 22:39:38 WARN DAGScheduler: Broadcasting large task binary with size 1308.7 KiB
+26/12/14 22:39:45 WARN DAGScheduler: Broadcasting large task binary with size 1273.3 KiB
+26/12/14 22:39:45 WARN DAGScheduler: Broadcasting large task binary with size 1308.6 KiB
+26/12/14 22:39:48 WARN DAGScheduler: Broadcasting large task binary with size 1273.3 KiB
+[linear_svc] test macro_f1=0.9308 train macro_f1=0.9976 fit=50.1s
+wrote /app/results/bench_run.json
+TOTAL TIME: 200.5s
