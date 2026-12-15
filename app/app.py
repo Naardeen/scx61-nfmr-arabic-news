@@ -1,36 +1,72 @@
-"""Web page: classify Arabic news with the serial and the distributed model.
-
-This first version returns FAKE results. Only predict_serial() and
-predict_spark() need to change when the real models are ready.
-"""
+"""Web page: classify Arabic news with the serial and the Spark model."""
+import json
+import sys
 import time
+from pathlib import Path
 
+import joblib
 import streamlit as st
 
+ROOT = Path(__file__).resolve().parents[1]  # repo folder (/app on the cluster)
+sys.path.insert(0, str(ROOT))  # so that "src..." can be imported
+from src.common.normalize import normalize
 
-def predict_serial(texts):
-    """TODO: load Farah's model from models/serial/ and predict."""
-    return ["Sports"] * len(texts)  # fake result
-
-
-def predict_spark(texts):
-    """TODO: PipelineModel.load(...) + labels.json from models/spark/."""
-    return ["Sports"] * len(texts)  # fake result
+SPARK_NORMALIZE = True  # must match how the Spark model was trained
 
 
-def timed(predict, texts):
-    start = time.perf_counter()
-    labels = predict(texts)
-    return labels, time.perf_counter() - start
+@st.cache_resource
+def load_serial():
+    folder = ROOT / "models" / "serial"
+    return (joblib.load(folder / "vectorizer.joblib"),
+            joblib.load(folder / "model.joblib"))
+
+
+@st.cache_resource
+def load_spark():
+    from pyspark.ml import PipelineModel
+    from pyspark.sql import SparkSession
+
+    folder = ROOT / "models" / "spark"
+    labels = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
+    spark = (SparkSession.builder.appName("news-web-app")
+             .master("spark://node0:7077")
+             .config("spark.executor.memory", "512m")
+             .config("spark.cores.max", "2")
+             .getOrCreate())
+    return spark, PipelineModel.load(str(folder / "linear_svc")), labels
+
+
+def predict_serial(loaded, texts):
+    vectorizer, model = loaded
+    # the vectorizer normalizes the text itself
+    return [str(label) for label in model.predict(vectorizer.transform(texts))]
+
+
+def predict_spark(loaded, texts):
+    spark, model, labels = loaded
+    if SPARK_NORMALIZE:
+        texts = [normalize(t) for t in texts]
+    data = spark.createDataFrame([(t,) for t in texts], ["text"])
+    rows = model.transform(data).select("prediction").collect()
+    return [labels[int(row["prediction"])] for row in rows]
 
 
 def compare(texts):
     """Run both models on the same texts and show them side by side."""
-    results = [("Serial", predict_serial), ("Distributed (Spark)", predict_spark)]
-    for column, (name, predict) in zip(st.columns(2), results):
-        labels, seconds = timed(predict, texts)
+    models = [("Serial", load_serial, predict_serial),
+              ("Distributed (Spark)", load_spark, predict_spark)]
+    for column, (name, load, predict) in zip(st.columns(2), models):
         with column:
             st.subheader(name)
+            try:
+                with st.spinner("Working..."):
+                    loaded = load()  # loading is not part of the time
+                    start = time.perf_counter()
+                    labels = predict(loaded, texts)
+                    seconds = time.perf_counter() - start
+            except Exception as error:  # one model failing keeps the other
+                st.error(f"{name} is not available: {error}")
+                continue
             if len(texts) == 1:
                 st.metric("Category", labels[0])
             else:
@@ -43,9 +79,7 @@ st.set_page_config(page_title="Arabic News Classifier")
 # Arabic is written right to left
 st.markdown("<style>textarea {direction: rtl; text-align: right;}</style>",
             unsafe_allow_html=True)
-
 st.title("Arabic News Classifier")
-st.warning("Demo version: the results are fake until the models are connected.")
 
 one_tab, file_tab = st.tabs(["One text", "File of texts"])
 
